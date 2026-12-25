@@ -100,7 +100,7 @@ describe('MatchResultCard 扭蛋结果卡', () => {
     });
     const followBtn = wrapper.findAll('.result-actions button').find((btn) => btn.text().includes('关注 TA'));
     expect(followBtn).toBeTruthy();
-    expect(wrapper.text()).toContain('关注不会通知对方');
+    expect(wrapper.text()).toContain('关注后会通知对方');
     await followBtn!.trigger('click');
     expect(wrapper.emitted('follow')?.[0]).toEqual([2]);
     expect(wrapper.text()).not.toContain('发消息');

@@ -280,7 +280,7 @@ const followLabel = computed(() => (isFollowedBy.value ? '回关 TA' : '关注 T
           >
             <UserPlus v-if="!followLoading" :size="16" aria-hidden="true" /> {{ followLabel }}
           </MeetButton>
-          <span v-if="!isMutual && !isFollowing" class="result-state">关注不会通知对方；互关后才能聊天</span>
+          <span v-if="!isMutual && !isFollowing" class="result-state">关注后会通知对方；互关后才能聊天</span>
         </div>
         <div class="result-actions__right">
           <MeetButton variant="outline" @click="emit('open-profile', target.id)">

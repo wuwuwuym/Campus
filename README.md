@@ -159,4 +159,23 @@
 
 ## 验收与版本记录
 
-（最终验证完成后在此记录 pnpm verify 结果、种子校验结果、QA 结论、提交列表与 v0.1.0-demo 标签；当前开发中。）
+### 最终验证（2026-12-25）
+
+- pnpm verify：exit 0；类型检查（shared tsc / API tsc / Web vue-tsc）全过；API Jest 14 suites / 117 tests 全部通过；Web Vitest 34 files / 324 tests 全部通过；Web vite build（约 1s，FeedPage 等懒加载分包正常）与 API tsc build 成功。
+- 种子完整性：seed.spec.ts 18 项隔离校验通过；pnpm db:reset 重建成功，真实库 4 校 / 32 用户 / 44 白名单 / 32 关注 / 19 动态 / 3 举报 / 130 通知等与 docs/demo-accounts.md 一致；主账号 9 条未读通知、对陈一诺 3 条未读消息、今日无打卡与消息。
+- 运行态：独立 QA 在隔离 DB 副本上完成 API 439/439 请求级断言、Socket 13/13、白名单 CSV 导入（imported=4 / skipped=1 / errors=1 / line=7）、禁用用户即时失效与内容/关系隐藏、上传 413、敏感词、越权与管理员不可读私聊等核验；生产模式（Nest 托管 apps/web/dist）下 20/20 个 SPA 深链返回 200，未知 /api 仍返回 404 JSON，/uploads 支持 Range 206 与目录/穿越防护。
+- QA 结论：无 Critical 缺陷；无阻塞交付的功能或安全缺陷。评审发现的两处「关注不会通知对方」提示文案与「关注会通知对方」行为矛盾，已修正（ProfilePage / MatchResultCard）并同步测试；文档内部引用与空目录已清理。
+- 已知限制与未验证项：真实浏览器的视觉、动效与键盘走查受构建环境限制未能自动执行（建议本地运行 pnpm dev 人工验收）；API 全量测试在高内存压力下曾出现一次原生崩溃（0xC0000409，非断言失败；其后最终 verify 与 QA 独立 verify 均全过）；限流为按路由独立计数而非全局共享桶；种子短视频为 MDN CC0 示例而非本地生成；敏感词表运行期读取 apps/api/src/content/sensitive-words.txt（仅分发 dist 时需一并携带）；打卡/成就通知在事务提交后创建。完整 QA 报告保存在本地 .superpowers/sdd/meet-plan/qa-report.md（gitignored，不随仓库分发）。
+
+### 提交与标签
+
+- 0af8a90：仓库初始化与 Git 约定
+- cbe95f3：设计规格；a6c2115：实施计划
+- 6ed7c81：monorepo 基座与共享领域契约
+- 1779687：演示媒体与 CSV 样例；ae07bed：种子数据、校验测试与演示账号文档
+- 082afd2：后端 API 与测试；989f83c：API/数据库文档与管理/Socket/限流测试
+- 5d77c79：前端 Web 全站页面、动效与测试
+- 最终验收提交：修正关注通知文案、补齐本验收记录与文档清理（即 v0.1.0-demo 标签所指提交，git show v0.1.0-demo 查看）
+- 版本标签：v0.1.0-demo（annotated）
+
+> 说明：以上测试数量为最终验证时的稳定值（API 14 suites / 117 tests；Web 34 files / 324 tests）。

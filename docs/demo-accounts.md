@@ -240,7 +240,7 @@
 - **头像**（16 张，512×512 PNG）与**动态配图**（8 张，1200×900 JPEG）：由演示媒体脚本在本机使用 Pillow 纯图形/矢量绘制生成，颜色取自品牌色（奶油纸、珊瑚、薄荷、奶油黄、淡紫、气泡蓝）；文字仅用 Windows 系统字体栅格化进图片，无外链图片、无在线字体、无 AI 生成内容；昵称与文案均为虚构。
 - **演示视频** `seed-campus.mp4`（H.264 High@3.1 + AAC，960×540，5.06 秒，约 1.08MB）：由 media 代理从 MDN CC0 示例视频 `flower.mp4`（CC0 1.0 公共领域，来源 https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4 ）下载后本地保存并命名为 `seed-campus.mp4` 随仓库提交（画面为开放许可的花朵示例，并非校园实拍；动态文案为虚构校园场景）；应用运行时不请求任何外链资源（视频、图片、字体全部本地）。
 - **CSV 样例**：`docs/samples/whitelist-import.csv` 为纯文本，内容为虚构学号与中文备注，无真实个人信息。
-- 完整媒体生成校验记录见 `.superpowers/sdd/meet-plan/media-report.md`（含各文件尺寸、SHA-256、视频容器/编码与偏差说明）。
+- 视频来源、许可与偏差说明见 README.md「演示账号」小节及本节上方；所有媒体均已落盘到 apps/api/prisma/seed-assets/ 并随种子复制到 data/uploads/。
 - 许可说明：除上述 MDN CC0 示例视频外，其余媒体与文本均为本项目原创/生成；CSV 与账号信息为演示虚构。
 
 ## 10. 校验与排障
