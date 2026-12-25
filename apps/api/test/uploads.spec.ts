@@ -190,7 +190,8 @@ describe('上传与静态托管（API 集成）', () => {
     const missing = await fetch(baseUrl + '/uploads/avatar/00000000-0000-0000-0000-000000000000.png');
     expect(missing.status).toBe(404);
     expect(missing.headers.get('x-content-type-options')).toBe('nosniff');
-    expect((await missing.json()).error.code).toBe('NOT_FOUND');
+    const missingBody = (await missing.json()) as { error: { code: string } };
+    expect(missingBody.error.code).toBe('NOT_FOUND');
     // 目录 / 根路径 -> 404（不列目录）
     for (const path of ['/uploads', '/uploads/', '/uploads/avatar', '/uploads/avatar/']) {
       const res = await fetch(baseUrl + path);
