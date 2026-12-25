@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data: SQLite, uploads, logs
+data/*
+!data/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+logs/
+
+# Test output
+test-results/
+playwright-report/
+.vitest/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
