@@ -357,7 +357,7 @@
 | --- | --- |
 | pnpm install | 安装依赖 |
 | pnpm setup | 首次初始化：生成 apps/api/.env（若不存在）、创建 data/uploads、构建共享包、执行 Prisma generate 与 migrate deploy、写入演示数据 |
-| pnpm dev | 开发启动：构建共享包，并行启动 Nest（3000）与 Vite（5173，代理 /api、/uploads、/socket.io） |
+| pnpm dev | 开发启动：构建共享包，并行启动 Nest（3000）与 Vite（默认 5174，可用 MEET_WEB_PORT 覆盖；代理 /api、/uploads、/socket.io） |
 | pnpm build | 构建共享包、前端与后端产物 |
 | pnpm start | 生产模式：Nest 托管前端 dist、/api、/uploads、/socket.io，单端口 3000 |
 | pnpm db:seed | 清空全部业务表（含已禁用 / 已下架记录）并重新写入演示数据，清理并重建种子媒体；破坏性，会删除手工数据；要求数据库已完成迁移 |
@@ -368,7 +368,7 @@
 | pnpm test | 运行后端与前端测试 |
 | pnpm verify | 依次执行 typecheck、test、build，作为交付前验收命令 |
 
-- 开发访问 http://localhost:5173；生产 / 演示访问 http://localhost:3000。生产模式下非 /api、/uploads、/socket.io 的未知路径回退到前端 index.html（SPA 路由与 /admin 刷新可用）；未构建前端时给出明确启动说明。
+- 开发访问 http://localhost:5174（默认；可用 MEET_WEB_PORT 覆盖）；生产 / 演示访问 http://localhost:3000。生产模式下非 /api、/uploads、/socket.io 的未知路径回退到前端 index.html（SPA 路由与 /admin 刷新可用）；未构建前端时给出明确启动说明。
 - 测试隔离：测试使用独立 SQLite 文件（位于 data/test/ 下，用后清理）与临时上传目录，不读写 data/meet.db 与演示上传；Jest 以单进程顺序运行避免 SQLite 写锁冲突；Socket 测试使用随机端口。种子脚本支持通过环境变量覆盖密码与管理员，供测试 / 演示使用。
 
 ## 5. 数据模型
@@ -966,7 +966,7 @@
   - CHANGELOG.md 与 Git 历史（含 v0.1.0-demo tag）。
 - 运行环境：Windows 10/11（当前开发机）、Node.js ≥ 20.19、pnpm 11、Git；现代 Chromium 浏览器（Chrome / Edge 最新版）桌面视口 ≥ 1180px；首次安装依赖需网络，运行与演示离线可用。
 - 数据与文件位置：数据库 data/meet.db；上传文件 data/uploads/{purpose}/；测试数据 data/test/ 与临时上传目录（测试后清理）；种子媒体 apps/api/prisma/seed-assets/（入库）。
-- 默认演示地址：开发 http://localhost:5173；生产 / 演示 http://localhost:3000；管理登录 /admin/login；健康检查 /api/health。
+- 默认演示地址：开发 http://localhost:5174（默认；可用 MEET_WEB_PORT 覆盖）；生产 / 演示 http://localhost:3000；管理登录 /admin/login；健康检查 /api/health。
 - 时间与语言：界面与文档中文；代码标识符英文；每日边界按 APP_TIMEZONE（默认 Asia/Shanghai）。
 - 性能约束：本地单用户 / 小规模演示（几十用户、几百动态）流畅；无虚拟滚动要求；图片懒加载；动画在中端 PC 上无明显卡顿；接口响应在本地通常 < 300ms（除上传大视频）。
 - 约束：不引入外部运行时服务；不使用 CDN；不承诺生产部署与真实学校认证；种子与文档使用虚构信息；不包含真实个人数据。

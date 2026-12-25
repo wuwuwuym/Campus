@@ -4,6 +4,7 @@ import vue from '@vitejs/plugin-vue';
 
 const sharedEntry = fileURLToPath(new URL('../../packages/shared/src/index.ts', import.meta.url));
 const apiTarget = process.env.MEET_API_TARGET || 'http://127.0.0.1:3000';
+const webPort = Number(process.env.MEET_WEB_PORT || 5174);
 
 export default defineConfig({
   plugins: [vue()],
@@ -15,7 +16,7 @@ export default defineConfig({
   },
   server: {
     host: '127.0.0.1',
-    port: 5173,
+    port: webPort,
     strictPort: true,
     proxy: {
       '/api': { target: apiTarget, changeOrigin: true },

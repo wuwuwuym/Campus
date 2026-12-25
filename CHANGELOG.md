@@ -18,6 +18,9 @@
 - 实施计划 docs/superpowers/plans/2026-12-25-meet-campus-friend-platform-implementation-plan.md
 - Git 版本管理与提交约定（每个功能性改动独立提交，并同步更新本文件）
 
+### Changed
+- 开发服务器默认端口由 5173 调整为 **5174**（当前机器 5173 被占用）；Vite 配置支持 `MEET_WEB_PORT` 环境变量覆盖，`apps/web` dev 脚本不再硬编码端口；README、初始化提示与设计规格中的开发地址同步更新。已冒烟：5174 页面 200、经 Vite 代理的 `/api/health` 200、`/login` SPA 200（API 3000）；`pnpm verify` 仍 exit 0
+
 ### Fixed
 - 关注提示文案（ProfilePage / MatchResultCard）与「关注会通知对方」的服务端行为/规格不一致；同步修正测试断言
 - 清理根目录空目录 undefined/temp 与 data/test 残留；修正文档中的内部引用与内部任务措辞

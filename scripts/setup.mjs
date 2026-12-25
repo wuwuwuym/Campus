@@ -61,4 +61,4 @@ if (existsSync(dbPath)) {
   run('pnpm', ['db:reset']);
 }
 
-console.log('初始化完成。运行 pnpm dev 启动开发环境（http://localhost:5173）。');
+console.log('初始化完成。运行 pnpm dev 启动开发环境（http://localhost:5174；如被占用可用 MEET_WEB_PORT 覆盖）。');

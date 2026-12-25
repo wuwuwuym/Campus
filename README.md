@@ -68,7 +68,7 @@
 
         pnpm dev
 
-   - Web：http://localhost:5173 （Vite 代理 /api、/uploads、/socket.io 到 127.0.0.1:3000）
+   - Web：http://localhost:5174 （默认端口；本机 5173 已被占用所以改用 5174。如 5174 也被占用，可指定端口后启动：PowerShell `$env:MEET_WEB_PORT=5175; pnpm dev`，bash `MEET_WEB_PORT=5175 pnpm dev`；Vite 代理 /api、/uploads、/socket.io 到 127.0.0.1:3000）
    - API：http://localhost:3000 （健康检查 /api/health）
 
 4. 生产 / 演示模式（单端口）
@@ -95,7 +95,7 @@
 | 命令 | 作用 |
 | --- | --- |
 | pnpm setup | 首次初始化：.env、Prisma 引擎、Prisma generate、SQLite 结构、演示数据；已有 DB 不重置 |
-| pnpm dev | 开发启动：构建 shared，并行启动 API（3000）与 Web（5173） |
+| pnpm dev | 开发启动：构建 shared，并行启动 API（3000）与 Web（默认 5174，可用 MEET_WEB_PORT 覆盖） |
 | pnpm build | 构建 shared、Web（vue-tsc + Vite）与 API（tsc） |
 | pnpm start | 生产模式启动 API，单端口 3000 托管前端与上传 |
 | pnpm typecheck | shared / API / Web 类型检查（tsc 与 vue-tsc） |
@@ -175,7 +175,8 @@
 - 1779687：演示媒体与 CSV 样例；ae07bed：种子数据、校验测试与演示账号文档
 - 082afd2：后端 API 与测试；989f83c：API/数据库文档与管理/Socket/限流测试
 - 5d77c79：前端 Web 全站页面、动效与测试
-- 最终验收提交：修正关注通知文案、补齐本验收记录与文档清理（即 v0.1.0-demo 标签所指提交，git show v0.1.0-demo 查看）
+- 开发端口调整：默认开发端口由 5173 调整为 5174（本机 5173 被占用），支持 MEET_WEB_PORT 覆盖；同步 README、设计规格与初始化提示
+- 最终验收提交：端口调整、关注通知文案修正、验收记录与文档清理（即 v0.1.0-demo 标签所指提交，git show v0.1.0-demo 查看）
 - 版本标签：v0.1.0-demo（annotated）
 
 > 说明：以上测试数量为最终验证时的稳定值（API 14 suites / 117 tests；Web 34 files / 324 tests）。
