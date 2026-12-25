@@ -1,0 +1,295 @@
+// 觅特meet 数据模型（SQLite）。表结构与之对应的 DDL 见 apps/api/prisma/schema.sql，
+// 由 scripts/db-deploy.mjs 经 node:sqlite 应用；Prisma 仅用于 prisma generate 与查询引擎。
+// 注意：schema.sql 中表名/列名/类型/可空/默认值/唯一约束/索引/外键必须与本文件完全一致。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model School {
+  id        Int                @id @default(autoincrement())
+  code      String             @unique
+  name      String             @unique
+  createdAt DateTime           @default(now())
+  whitelist StudentWhitelist[]
+  users     User[]
+}
+
+model StudentWhitelist {
+  id        Int      @id @default(autoincrement())
+  schoolId  Int
+  studentNo String
+  note      String?
+  createdAt DateTime @default(now())
+  school    School   @relation(fields: [schoolId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([schoolId, studentNo])
+  @@index([schoolId])
+}
+
+model User {
+  id                  Int       @id @default(autoincrement())
+  schoolId            Int
+  studentNo           String
+  passwordHash        String
+  status              String    @default("ACTIVE")
+  onboardingCompleted Boolean   @default(false)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  school              School                @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  profile             Profile?
+  followsMade         Follow[]              @relation("FollowFollower")
+  followsReceived     Follow[]              @relation("FollowFollowing")
+  matchDraws          MatchDraw[]           @relation("MatchDrawUser")
+  matchDrawsTargeted  MatchDraw[]           @relation("MatchDrawTarget")
+  messagesSent        ChatMessage[]         @relation("ChatMessageSender")
+  messagesReceived    ChatMessage[]         @relation("ChatMessageReceiver")
+  readStates          ChatReadState[]       @relation("ChatReadStateUser")
+  readStatesAsPeer    ChatReadState[]       @relation("ChatReadStatePeer")
+  checkinsAsA         Checkin[]             @relation("CheckinUserA")
+  checkinsAsB         Checkin[]             @relation("CheckinUserB")
+  checkinsRegistered  Checkin[]             @relation("CheckinRegisteredBy")
+  achievementsAsA     FriendshipAchievement[] @relation("AchievementUserA")
+  achievementsAsB     FriendshipAchievement[] @relation("AchievementUserB")
+  posts               Post[]                @relation("PostAuthor")
+  postLikes           PostLike[]
+  comments            Comment[]             @relation("CommentAuthor")
+  reports             Report[]              @relation("ReportReporter")
+  notifications       Notification[]        @relation("NotificationRecipient")
+
+  @@unique([schoolId, studentNo])
+  @@index([status])
+}
+
+model Profile {
+  userId              Int      @id
+  nickname            String
+  avatarUrl           String?
+  gender              String
+  birthDate           String
+  zodiac              String
+  mbti                String
+  personalityTagsJson String
+  hobbiesJson         String
+  bio                 String   @default("")
+  major               String?
+  grade               String?
+  preferredGender     String
+  updatedAt           DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model Admin {
+  id             Int      @id @default(autoincrement())
+  username       String   @unique
+  passwordHash   String
+  createdAt      DateTime @default(now())
+  postsRemoved   Post[]   @relation("PostRemovedByAdmin")
+  commentsRemoved Comment[] @relation("CommentRemovedByAdmin")
+  reportsHandled Report[] @relation("ReportHandledByAdmin")
+}
+
+model Follow {
+  id          Int      @id @default(autoincrement())
+  followerId  Int
+  followingId Int
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("FollowFollower", fields: [followerId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  following User @relation("FollowFollowing", fields: [followingId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([followerId, followingId])
+  @@index([followingId])
+}
+
+model MatchDraw {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  targetId       Int
+  criteriaJson   String
+  breakdownJson  String
+  compatibility  Int
+  createdAt      DateTime @default(now())
+
+  user   User @relation("MatchDrawUser", fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  target User @relation("MatchDrawTarget", fields: [targetId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([targetId])
+}
+
+model ChatMessage {
+  id         Int      @id @default(autoincrement())
+  senderId   Int
+  receiverId Int
+  pairKey    String
+  type       String
+  text       String?
+  imageUrl   String?
+  createdAt  DateTime @default(now())
+
+  sender   User @relation("ChatMessageSender", fields: [senderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  receiver User @relation("ChatMessageReceiver", fields: [receiverId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([pairKey, id])
+  @@index([receiverId, id])
+}
+
+model ChatReadState {
+  id                 Int      @id @default(autoincrement())
+  userId             Int
+  peerId             Int
+  lastReadMessageId  Int      @default(0)
+  updatedAt          DateTime @updatedAt
+
+  user User @relation("ChatReadStateUser", fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  peer User @relation("ChatReadStatePeer", fields: [peerId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([userId, peerId])
+}
+
+model Checkin {
+  id             Int      @id @default(autoincrement())
+  pairKey        String
+  userAId        Int
+  userBId        Int
+  date           String
+  registeredById Int
+  createdAt      DateTime @default(now())
+
+  userA        User @relation("CheckinUserA", fields: [userAId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  userB        User @relation("CheckinUserB", fields: [userBId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  registeredBy User @relation("CheckinRegisteredBy", fields: [registeredById], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([pairKey, date])
+  @@index([userAId])
+  @@index([userBId])
+}
+
+model FriendshipAchievement {
+  id         Int      @id @default(autoincrement())
+  pairKey    String
+  userAId    Int
+  userBId    Int
+  milestone  Int
+  unlockedAt DateTime
+
+  userA User @relation("AchievementUserA", fields: [userAId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  userB User @relation("AchievementUserB", fields: [userBId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([pairKey, milestone])
+  @@index([userAId])
+  @@index([userBId])
+}
+
+model Post {
+  id                Int       @id @default(autoincrement())
+  authorId          Int
+  content           String
+  repostOfId        Int?
+  status            String    @default("ACTIVE")
+  createdAt         DateTime  @default(now())
+  removedAt         DateTime?
+  removedByAdminId  Int?
+  removalReason     String?
+
+  author         User     @relation("PostAuthor", fields: [authorId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  repostOf       Post?    @relation("PostRepost", fields: [repostOfId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  reposts        Post[]   @relation("PostRepost")
+  removedByAdmin Admin?   @relation("PostRemovedByAdmin", fields: [removedByAdminId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  media          PostMedia[]
+  likes          PostLike[]
+  comments       Comment[]
+
+  @@index([status, createdAt])
+  @@index([authorId, createdAt])
+  @@index([repostOfId])
+}
+
+model PostMedia {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  type      String
+  url       String
+  sortOrder Int
+  createdAt DateTime @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([postId, sortOrder])
+}
+
+model PostLike {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  createdAt DateTime @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([postId, userId])
+  @@index([userId])
+}
+
+model Comment {
+  id               Int       @id @default(autoincrement())
+  postId           Int
+  authorId         Int
+  content          String
+  status           String    @default("ACTIVE")
+  createdAt        DateTime  @default(now())
+  removedAt        DateTime?
+  removedByAdminId Int?
+
+  post           Post     @relation(fields: [postId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  author         User     @relation("CommentAuthor", fields: [authorId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  removedByAdmin Admin?   @relation("CommentRemovedByAdmin", fields: [removedByAdminId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([postId, status, createdAt])
+}
+
+model Report {
+  id               Int       @id @default(autoincrement())
+  reporterId       Int
+  targetType       String
+  targetId         Int
+  reason           String
+  detail           String?
+  status           String    @default("PENDING")
+  action           String?
+  resolutionNote   String?
+  handledByAdminId Int?
+  handledAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  reporter       User   @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  handledByAdmin Admin? @relation("ReportHandledByAdmin", fields: [handledByAdminId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@unique([reporterId, targetType, targetId])
+  @@index([status, createdAt])
+}
+
+model Notification {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  type      String
+  actorId   Int?
+  postId    Int?
+  commentId Int?
+  message   String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@index([actorId])
+}

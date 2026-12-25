@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,6 +38,18 @@ if (!existsSync(envPath)) {
   console.log('已生成 apps/api/.env（来自 .env.example）。');
 } else {
   console.log('已存在 apps/api/.env，保留现有配置。');
+}
+
+const enginesDir = path.join(rootDir, 'node_modules', '@prisma', 'engines');
+const hasQueryEngine = existsSync(enginesDir) && readdirSync(enginesDir).some((name) => name.startsWith('query_engine-'));
+if (!hasQueryEngine) {
+  const postinstall = path.join(enginesDir, 'scripts', 'postinstall.js');
+  if (existsSync(postinstall)) {
+    console.log('检测到 Prisma 查询引擎缺失，直接执行 engines postinstall...');
+    run('node', [postinstall]);
+  } else {
+    console.warn('未找到 Prisma engines postinstall 脚本；prisma generate 可能会失败。');
+  }
 }
 
 run('pnpm', ['build:shared']);
