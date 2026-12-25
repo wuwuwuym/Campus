@@ -1,0 +1,84 @@
+/* 觅特meet · 设计令牌
+   奶油手账 × 扭蛋星球：暖纸底、墨线卡片、偏移硬阴影、糖果点缀 */
+:root {
+  color-scheme: light;
+
+  /* 纸面 */
+  --paper: #FFF8ED;
+  --paper-deep: #F6E9D7;
+  --paper-warm: #FFF3E0;
+  --card: #FFFDF8;
+
+  /* 墨色 */
+  --ink: #2E2438;
+  --ink-soft: #6C5E75;
+  --ink-faint: rgba(46, 36, 56, 0.58);
+  --line: rgba(46, 36, 56, 0.18);
+  --line-soft: rgba(46, 36, 56, 0.1);
+
+  /* 糖果色 */
+  --coral: #FF7B67;
+  --coral-deep: #E85D4A;
+  --coral-soft: #FFE5DF;
+  --mint: #5FC7B2;
+  --mint-deep: #3A9E8B;
+  --mint-soft: #DFF5F0;
+  --butter: #FFD469;
+  --butter-deep: #D99E2B;
+  --butter-soft: #FFF2CC;
+  --lilac: #B9A7FF;
+  --lilac-deep: #8A73E6;
+  --lilac-soft: #EFEAFF;
+  --bubble: #A8D8F0;
+  --bubble-deep: #69B3DA;
+  --bubble-soft: #E7F5FC;
+
+  /* 语义 */
+  --danger: #D9534F;
+  --danger-soft: #FBE9E8;
+  --success: #2F9E7A;
+  --success-soft: #E2F4EE;
+
+  /* 线与影 */
+  --stroke-w: 1.5px;
+  --stroke: 1.5px solid var(--ink);
+  --stroke-soft: 1.5px solid var(--line);
+  --stroke-dash: 1.5px dashed rgba(46, 36, 56, 0.35);
+  --shadow-card: 6px 6px 0 rgba(46, 36, 56, 0.12);
+  --shadow-card-sm: 3px 3px 0 rgba(46, 36, 56, 0.14);
+  --shadow-lift: 8px 10px 0 rgba(46, 36, 56, 0.12);
+  --shadow-float: 0 18px 48px rgba(46, 36, 56, 0.18);
+  --shadow-pop: 0 10px 30px rgba(46, 36, 56, 0.16);
+
+  /* 圆角 */
+  --r-card: 22px;
+  --r-modal: 28px;
+  --r-control: 14px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-hand: "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "Noto Serif SC", serif;
+  --font-round: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+
+  /* 字号 */
+  --fs-body: 15px;
+  --fs-sm: 13px;
+  --fs-xs: 11px;
+  --fs-h1: 32px;
+  --fs-h2: 24px;
+  --fs-h3: 18px;
+
+  /* 布局 */
+  --sidebar-w: 232px;
+  --content-max: 1180px;
+  --gutter: 32px;
+
+  /* 层级 */
+  --z-bubble: 1;
+  --z-shell: 10;
+  --z-banner: 60;
+  --z-modal: 1000;
+  --z-toast: 2000;
+}

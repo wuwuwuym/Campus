@@ -1,0 +1,678 @@
+/* 觅特meet · 搭子与成就（/friends）：四页签、搭子卡、关注/粉丝卡、成就墙与详情 */
+
+.friends-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.friends-tabs {
+  background: var(--paper-deep);
+}
+
+.friends-tab {
+  padding: 6px 14px;
+  font-size: 13.5px;
+}
+
+.friends-tab__count {
+  font-size: 9.5px;
+  padding: 0 5px;
+  min-width: 16px;
+  height: 16px;
+  border-width: 1px;
+}
+
+.friends-tabs-row__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.friends-panel {
+  min-height: 280px;
+}
+
+.friends-inline-error {
+  margin-bottom: 12px;
+  font-size: 11.5px;
+}
+
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+/* ============ 搭子卡 ============ */
+.friend-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px 14px;
+}
+
+.friend-card.is-checked {
+  background: linear-gradient(160deg, #fffdf8 35%, var(--butter-soft));
+}
+
+.friend-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.friend-card__intro {
+  min-width: 0;
+}
+
+.friend-card__name {
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.friend-card__meta {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.friend-card__since {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  line-height: 1.5;
+}
+
+.friend-card__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 11px;
+  border: 1.5px dashed rgba(46, 36, 56, 0.28);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.friend-card__progress-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.friend-card__progress-label strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--coral-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.friend-card__next {
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  text-align: right;
+}
+
+.friend-card__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.friend-card__card {
+  font-size: 10.5px;
+  padding: 2px 9px;
+  gap: 3px;
+  box-shadow: 2px 2px 0 rgba(46, 36, 56, 0.12);
+}
+
+.friend-card__nocards {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.friend-card__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+}
+
+.friend-card__today-hint {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.friend-card__today-hint.is-ready {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.friend-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.friend-card__unfollow {
+  color: var(--danger);
+}
+
+.friend-card__checkin {
+  margin-left: auto;
+}
+
+.friend-card__checkin.is-done:disabled {
+  opacity: 1;
+  filter: none;
+  background: var(--butter);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(46, 36, 56, 0.16);
+}
+
+/* ============ 关注 / 粉丝卡 ============ */
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.follow-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 11px;
+  padding: 14px 16px;
+}
+
+.follow-card__main {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+
+.follow-card__name {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.follow-card__meta {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.follow-card__since {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  line-height: 1.5;
+}
+
+.follow-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+/* ============ 骨架 ============ */
+.friends-skeleton__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.friends-skeleton__row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 16px;
+}
+
+/* ============ 成就总览 ============ */
+.ach-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255, 212, 105, 0.32), transparent 42%),
+    linear-gradient(160deg, #fffdf8 38%, var(--butter-soft));
+}
+
+.ach-overview__main {
+  min-width: 0;
+}
+
+.ach-overview__title {
+  margin-top: 4px;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.ach-overview__title strong {
+  font-size: 27px;
+  color: var(--coral-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.ach-overview__desc {
+  margin-top: 5px;
+  max-width: 560px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.ach-overview__bar {
+  margin-top: 10px;
+  max-width: 430px;
+}
+
+.ach-overview__chips {
+  margin-top: 9px;
+  gap: 4px;
+}
+
+.ach-overview__hint {
+  margin-top: 9px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.ach-overview__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ach-overview__bubble {
+  padding: 9px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow-card-sm);
+}
+
+.ach-overview__bubble .bubble-machine__sky {
+  height: 108px;
+  border-radius: 14px;
+}
+
+.ach-overview__bubble .bubble-machine__hint {
+  font-size: 10px;
+}
+
+.ach-overview__bubble .bubble-machine__btn {
+  min-height: 32px;
+  padding: 4px 10px 4px 8px;
+  font-size: 12px;
+  border-radius: 11px;
+  box-shadow: 2px 2px 0 rgba(46, 36, 56, 0.16);
+}
+
+/* ============ 成就墙 ============ */
+.ach-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.ach-wrap {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+}
+
+.ach-wrap--interactive {
+  cursor: pointer;
+}
+
+.ach-wrap--interactive:focus-visible {
+  outline: 2.5px solid var(--coral-deep);
+  outline-offset: 4px;
+  border-radius: 26px;
+}
+
+.ach-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 176px;
+  padding: 17px 18px 15px;
+  border: 1.5px solid var(--ink);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 6px 6px 0 rgba(46, 36, 56, 0.12);
+  overflow: hidden;
+  text-align: left;
+}
+
+.ach-card--coral {
+  background: linear-gradient(165deg, #fffdf8 42%, var(--coral-soft));
+}
+
+.ach-card--mint {
+  background: linear-gradient(165deg, #fffdf8 42%, var(--mint-soft));
+}
+
+.ach-card--butter {
+  background: linear-gradient(165deg, #fffdf8 42%, var(--butter-soft));
+}
+
+.ach-card--lilac {
+  background: linear-gradient(165deg, #fffdf8 42%, var(--lilac-soft));
+}
+
+.ach-card--locked {
+  background: var(--paper);
+  border-style: dashed;
+  box-shadow: 3px 3px 0 rgba(46, 36, 56, 0.08);
+  filter: saturate(0.72);
+}
+
+.ach-card--locked .ach-card__title {
+  color: var(--ink-soft);
+}
+
+.ach-card--locked .ach-card__icon {
+  background: var(--card);
+  opacity: 0.8;
+  box-shadow: none;
+}
+
+.ach-card--celebrate {
+  animation: meet-unlock-flip 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 8px 10px 0 rgba(46, 36, 56, 0.14);
+}
+
+.ach-wrap--interactive:hover .ach-card {
+  box-shadow: 8px 10px 0 rgba(46, 36, 56, 0.14);
+}
+
+.ach-card__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ach-card__icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--butter);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(46, 36, 56, 0.14);
+}
+
+.ach-card--coral .ach-card__icon {
+  background: var(--coral-soft);
+}
+
+.ach-card--mint .ach-card__icon {
+  background: var(--mint-soft);
+}
+
+.ach-card--butter .ach-card__icon {
+  background: var(--butter-soft);
+}
+
+.ach-card--lilac .ach-card__icon {
+  background: var(--lilac-soft);
+}
+
+.ach-card__threshold {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.ach-card__stamp {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.ach-card__stamp--locked {
+  background: var(--paper-deep);
+  border-color: rgba(46, 36, 56, 0.35);
+  color: var(--ink-soft);
+}
+
+.ach-card__subtitle {
+  margin-top: 5px;
+  font-family: var(--font-hand);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.ach-card__title {
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.ach-card__desc {
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.ach-card__partners {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin-top: 7px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.ach-card__partner-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ach-card__date {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.ach-card__locked-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.ach-card__bubble {
+  position: absolute;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.ach-card__bubble--a {
+  right: 16px;
+  bottom: 14px;
+  width: 34px;
+  height: 34px;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 12%, transparent 13%),
+    var(--butter);
+}
+
+.ach-card__bubble--b {
+  right: 54px;
+  bottom: 44px;
+  width: 18px;
+  height: 18px;
+  background: var(--bubble);
+  opacity: 0.5;
+}
+
+.ach-card--coral .ach-card__bubble--a {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 12%, transparent 13%),
+    var(--coral-soft);
+}
+
+.ach-card--mint .ach-card__bubble--a {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 12%, transparent 13%),
+    var(--mint);
+}
+
+.ach-card--lilac .ach-card__bubble--a {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 12%, transparent 13%),
+    var(--lilac);
+}
+
+/* ============ 成就卡详情弹层 ============ */
+.ach-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ach-detail .ach-card {
+  box-shadow: 4px 4px 0 rgba(46, 36, 56, 0.1);
+}
+
+.ach-detail__partners {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ach-detail__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ach-detail__sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.ach-detail__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ach-detail__partner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+}
+
+.ach-detail__partner-name {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.ach-detail__partner-date {
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.ach-detail__empty {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1320px) {
+  .friends-grid,
+  .ach-wall {
+    gap: 13px;
+  }
+
+  .ach-overview {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 14px;
+  }
+}

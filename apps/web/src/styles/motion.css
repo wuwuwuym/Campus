@@ -1,0 +1,694 @@
+/* 觅特meet · 动效装置：氛围泡泡、泡泡机、扭蛋机、倾斜卡、粒子、解锁层 */
+
+/* ============ BubbleField 氛围泡泡 ============ */
+.bubble-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bubble-field--fixed {
+  position: fixed;
+  z-index: 0;
+}
+
+.bubble-field--behind {
+  z-index: -1;
+}
+
+.ambient-bubble {
+  position: absolute;
+  bottom: -12vh;
+  left: var(--left, 10%);
+  width: var(--size, 48px);
+  height: var(--size, 48px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(46, 36, 56, 0.65);
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.95) 0 12%, transparent 13%),
+    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.45), var(--tint, rgba(168, 216, 240, 0.55)) 68%, rgba(255, 255, 255, 0.12));
+  opacity: 0;
+  animation: meet-ambient-rise var(--dur, 22s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.bubble-field.is-paused .ambient-bubble {
+  animation-play-state: paused;
+}
+
+.ambient-bubble--coral {
+  --tint: rgba(255, 123, 103, 0.42);
+}
+
+.ambient-bubble--mint {
+  --tint: rgba(95, 199, 178, 0.42);
+}
+
+.ambient-bubble--butter {
+  --tint: rgba(255, 212, 105, 0.5);
+}
+
+.ambient-bubble--lilac {
+  --tint: rgba(185, 167, 255, 0.45);
+}
+
+.ambient-bubble--bubble {
+  --tint: rgba(168, 216, 240, 0.55);
+}
+
+/* ============ BubbleMachine 泡泡机 ============ */
+.bubble-machine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  user-select: none;
+}
+
+.bubble-machine__sky {
+  position: relative;
+  height: 152px;
+  border: var(--stroke);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 212, 105, 0.35) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 82% 30%, rgba(185, 167, 255, 0.45) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 64% 74%, rgba(255, 123, 103, 0.3) 0 2px, transparent 2.5px),
+    linear-gradient(170deg, #FFFDF8 0%, #F2FAFF 55%, #EAF7F3 100%);
+  overflow: hidden;
+}
+
+.bubble-machine__sky::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 20px;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(95, 199, 178, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.bubble-machine__label {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.bubble-machine__bubble {
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% + var(--ox, 0%));
+  width: var(--size, 40px);
+  height: var(--size, 40px);
+  margin-left: calc(var(--size, 40px) / -2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.95) 0 13%, transparent 14%),
+    radial-gradient(circle at 34% 32%, rgba(255, 255, 255, 0.4), var(--tint, rgba(168, 216, 240, 0.6)) 70%, rgba(255, 255, 255, 0.15));
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 1.5px 1.5px 0 rgba(46, 36, 56, 0.14);
+  animation: bubble-blow-rise var(--dur, 4.2s) cubic-bezier(0.22, 0.6, 0.36, 1) var(--delay, 0s) both;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.bubble-machine__bubble:nth-child(3n) {
+  --tint: rgba(255, 123, 103, 0.55);
+}
+
+.bubble-machine__bubble:nth-child(3n + 1) {
+  --tint: rgba(95, 199, 178, 0.55);
+}
+
+.bubble-machine__bubble:nth-child(3n + 2) {
+  --tint: rgba(255, 212, 105, 0.62);
+}
+
+.bubble-machine__bubble:hover {
+  filter: brightness(1.04);
+}
+
+.bubble-machine__bubble--static {
+  animation: none !important;
+  transform: translate3d(var(--ox, 0%), var(--oy, -40px), 0);
+  opacity: 1;
+}
+
+.bubble-machine__pop {
+  position: absolute;
+  left: calc(50% + var(--ox, 0%));
+  bottom: calc(6px + var(--oy, 40px));
+  width: var(--size, 40px);
+  height: var(--size, 40px);
+  margin-left: calc(var(--size, 40px) / -2);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: meet-ring-out 0.28s ease-out both;
+  z-index: 3;
+}
+
+.bubble-machine__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bubble-machine__hint {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.bubble-machine__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  min-height: 40px;
+  border: var(--stroke);
+  border-radius: 14px;
+  background: var(--butter);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 rgba(46, 36, 56, 0.16);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bubble-machine__btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(46, 36, 56, 0.18);
+  background: #ffdd86;
+}
+
+.bubble-machine__btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.bubble-machine__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.bubble-machine__btn svg {
+  flex: none;
+}
+
+.bubble-machine__count {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes bubble-blow-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.45);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx, 0px) * 0.24), -26px, 0) scale(1);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx, 0px) * 0.72), calc(var(--dy, 88px) * -0.62), 0) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), calc(var(--dy, 88px) * -1), 0) scale(0.9);
+  }
+}
+
+/* ============ TiltCard ============ */
+.tilt-card {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+  border-radius: inherit;
+}
+
+.tilt-card.is-tilting {
+  transition: transform 0.06s linear;
+}
+
+.tilt-card .tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-o, 0);
+  background: radial-gradient(
+    360px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0) 60%
+  );
+  transition: opacity 0.22s ease;
+  mix-blend-mode: soft-light;
+}
+
+/* ============ GachaMachine 扭蛋机 ============ */
+.gacha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.gacha__scene {
+  position: relative;
+  width: min(330px, 100%);
+  aspect-ratio: 320 / 350;
+  margin: 0 auto;
+  --capsule-x: 50%;
+  --capsule-y: 80.5%;
+}
+
+.gacha__glow {
+  position: absolute;
+  inset: -8% -12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 212, 105, 0.34), transparent 42%),
+    radial-gradient(circle at 74% 64%, rgba(168, 216, 240, 0.4), transparent 48%),
+    radial-gradient(circle at 52% 80%, rgba(255, 123, 103, 0.22), transparent 52%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.gacha__machine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gacha__trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gacha__trigger:disabled {
+  cursor: default;
+}
+
+.gacha__trigger:focus-visible {
+  outline: 2.5px solid var(--coral-deep);
+  outline-offset: 4px;
+  border-radius: 26px;
+}
+
+.gacha__trigger:not(:disabled):hover .gacha__machine {
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+
+.gacha__machine {
+  transition: transform 0.2s ease;
+}
+
+.gacha__star {
+  position: absolute;
+  z-index: 1;
+  color: var(--ink);
+  opacity: 0.6;
+  font-size: 14px;
+  pointer-events: none;
+  animation: meet-float 3.8s ease-in-out infinite;
+}
+
+.gacha__star--1 {
+  top: 6%;
+  left: 4%;
+  color: var(--coral-deep);
+}
+
+.gacha__star--2 {
+  top: 12%;
+  right: 5%;
+  color: var(--mint-deep);
+  animation-delay: -1.2s;
+  font-size: 11px;
+}
+
+.gacha__star--3 {
+  bottom: 16%;
+  left: 1%;
+  color: var(--lilac-deep);
+  animation-delay: -2.3s;
+  font-size: 12px;
+}
+
+.gacha__star--4 {
+  bottom: 22%;
+  right: 2%;
+  color: var(--butter-deep);
+  animation-delay: -0.7s;
+  font-size: 10px;
+}
+
+.gacha__handle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gacha__balls {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gacha__neon {
+  transition: opacity 0.25s ease;
+  opacity: 0.35;
+}
+
+/* drawing */
+.gacha--drawing .gacha__machine {
+  animation: meet-shake 0.34s ease-in-out infinite;
+}
+
+.gacha--drawing .gacha__handle {
+  animation: meet-spin 0.62s linear infinite;
+}
+
+.gacha--drawing .gacha__balls {
+  animation: gacha-balls 0.34s ease-in-out infinite alternate;
+}
+
+.gacha--drawing .gacha__neon,
+.gacha--capsule-ready .gacha__neon,
+.gacha--revealed .gacha__neon {
+  opacity: 1;
+}
+
+.gacha--capsule-ready .gacha__machine {
+  animation: meet-float 2.4s ease-in-out infinite;
+}
+
+@keyframes gacha-balls {
+  from {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+  to {
+    transform: translateY(2px) rotate(4deg);
+  }
+}
+
+.gacha__capsule {
+  position: absolute;
+  left: var(--capsule-x);
+  top: var(--capsule-y);
+  z-index: 5;
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  animation: meet-capsule-drop 0.5s cubic-bezier(0.22, 1.1, 0.36, 1) both;
+}
+
+.gacha__capsule:hover .gacha-capsule__half--top {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+.gacha__capsule:focus-visible {
+  outline: 2.5px solid var(--coral-deep);
+  outline-offset: 5px;
+  border-radius: 50%;
+}
+
+.gacha__capsule--opening {
+  pointer-events: none;
+}
+
+.gacha-capsule__half {
+  position: absolute;
+  left: 0;
+  width: 62px;
+  height: 31px;
+  border: 2.5px solid var(--ink);
+  transition: transform 0.16s ease;
+}
+
+.gacha-capsule__half--top {
+  top: 0;
+  border-radius: 31px 31px 0 0;
+  background:
+    radial-gradient(circle at 34% 52%, rgba(255, 255, 255, 0.85) 0 5px, transparent 6px),
+    linear-gradient(180deg, #ff9382, var(--coral));
+  box-shadow: inset 0 -4px 0 rgba(46, 36, 56, 0.12);
+}
+
+.gacha-capsule__half--bottom {
+  bottom: 0;
+  border-radius: 0 0 31px 31px;
+  background:
+    radial-gradient(circle at 72% 42%, rgba(255, 212, 105, 0.9) 0 4px, transparent 5px),
+    linear-gradient(180deg, #fff3dc, #ffe1b8);
+  box-shadow: inset 0 4px 0 rgba(46, 36, 56, 0.06);
+}
+
+.gacha__capsule--opening .gacha-capsule__half--top {
+  animation: meet-shell-top 0.42s cubic-bezier(0.3, 0.1, 0.6, 1) both;
+}
+
+.gacha__capsule--opening .gacha-capsule__half--bottom {
+  animation: meet-shell-bottom 0.42s cubic-bezier(0.3, 0.1, 0.6, 1) both;
+}
+
+.gacha__burst {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.gacha__burst span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--s, 10px);
+  height: var(--s, 10px);
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--c, var(--coral));
+  opacity: 0;
+  animation: gacha-burst 0.7s ease-out var(--d, 0s) both;
+}
+
+.gacha--opening .gacha__burst span,
+.gacha--revealed .gacha__burst span {
+  opacity: 1;
+}
+
+@keyframes gacha-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx, 40px), var(--by, -60px), 0) scale(1.05);
+  }
+}
+
+.gacha__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.7);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.gacha--capsule-ready .gacha__hint {
+  background: var(--butter);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  animation: meet-pulse-soft 1.8s ease-in-out infinite;
+}
+
+.gacha--error .gacha__hint {
+  background: var(--coral-soft);
+  color: var(--ink);
+}
+
+.gacha--drawing .gacha__hint {
+  background: var(--lilac-soft);
+  color: var(--ink);
+}
+
+/* ============ 点赞泡泡粒子 ============ */
+.like-burst {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  z-index: 6;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.like-burst span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--s, 16px);
+  height: var(--s, 16px);
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--c, var(--coral));
+  color: var(--ink);
+  font-size: 8px;
+  font-weight: 800;
+  animation: meet-heart-rise 0.72s ease-out var(--d, 0s) both;
+}
+
+/* ============ 成就解锁庆祝层 ============ */
+.unlock-backdrop {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 212, 105, 0.35), transparent 52%),
+    rgba(46, 36, 56, 0.58);
+}
+
+.unlock {
+  position: relative;
+  width: min(560px, 100%);
+  margin: auto;
+  text-align: center;
+}
+
+.unlock__inner {
+  position: relative;
+  padding: 28px 26px 24px;
+  border: var(--stroke);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 212, 105, 0.42), transparent 58%),
+    var(--card);
+  box-shadow: var(--shadow-float), 8px 8px 0 rgba(46, 36, 56, 0.16);
+  overflow: hidden;
+}
+
+.unlock__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border: var(--stroke);
+  border-radius: 999px;
+  background: var(--butter);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.unlock__title {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.unlock__sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.unlock__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 8px;
+  text-align: left;
+}
+
+.unlock__machine {
+  margin: 10px auto 0;
+  max-width: 300px;
+}
+
+.unlock__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.celebrate-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.celebrate-confetti span {
+  position: absolute;
+  top: -12px;
+  left: var(--cl, 50%);
+  width: var(--cw, 9px);
+  height: var(--ch, 13px);
+  border-radius: 2.5px;
+  background: var(--cc, var(--coral));
+  border: 1.2px solid var(--ink);
+  opacity: 0;
+  animation: meet-confetti-fall var(--cd, 2.2s) ease-in var(--cdelay, 0s) both;
+}
