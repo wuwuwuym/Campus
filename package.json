@@ -1,0 +1,24 @@
+{
+  "name": "meet-campus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "觅特meet 校园学生交友平台（PC Web）",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build:shared": "pnpm --filter @meet/shared build",
+    "setup": "node scripts/setup.mjs",
+    "dev": "pnpm build:shared && pnpm --parallel --stream --filter @meet/api --filter @meet/web dev",
+    "build": "pnpm build:shared && pnpm --filter @meet/web build && pnpm --filter @meet/api build",
+    "start": "pnpm --filter @meet/api start",
+    "typecheck": "pnpm build:shared && pnpm --filter @meet/shared typecheck && pnpm --filter @meet/api typecheck && pnpm --filter @meet/web typecheck",
+    "test": "pnpm build:shared && pnpm --filter @meet/api test && pnpm --filter @meet/web test",
+    "test:api": "pnpm build:shared && pnpm --filter @meet/api test",
+    "test:web": "pnpm build:shared && pnpm --filter @meet/web test",
+    "verify": "pnpm typecheck && pnpm test && pnpm build",
+    "db:seed": "pnpm build:shared && pnpm --filter @meet/api db:seed",
+    "db:reset": "pnpm build:shared && node scripts/reset-data.mjs && pnpm --filter @meet/api db:reset"
+  }
+}

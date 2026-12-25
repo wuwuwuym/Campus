@@ -206,6 +206,8 @@
 
 ### 4.2 技术栈与版本
 
+> **实现环境注记（2026-12-25，Lead 记录；因当前执行环境沙箱禁止 Node 子进程管道，经实际验证后调整）**：共享包改用 TypeScript 编译器输出 CommonJS（dist/index.js + d.ts），前端通过 Vite alias 直接引用 packages/shared/src（不再使用 tsup/esbuild）；前端升级为 Vite 8.4.6（Rolldown/Oxc，无 esbuild 子进程）+ Vitest 5.1.2（pool: threads）；Node 要求 ≥22.12（本机 24.15），数据库结构由 apps/api/prisma/schema.sql 经 Node 内置 node:sqlite 应用（scripts/db-deploy.mjs），不使用 Prisma Migrate / schema-engine；Prisma 仅用于 prisma generate 与 Node-API 查询引擎；API 用 tsc 构建、ts-node 运行与 seed；Jest 使用 --runInBand。其余技术选型（NestJS 11、Prisma 6、SQLite、Socket.IO 4.8、Vue 3.5、Pinia 3、Naive UI 2）不变。
+
 - 运行时：Node.js ≥ 20.19（本机 24.15），pnpm 11（使用 packageManager 字段固定），Git。
 - 语言与构建：TypeScript 5.x，strict 开启；Vue 3.5+、Vite 7+、Pinia、Vue Router 4、Naive UI 2.x、Axios、Socket.IO Client 4.x、lucide-vue-next。
 - 后端：NestJS 11.x、Prisma 6.x + SQLite、Socket.IO 4.x、@nestjs/websockets、@nestjs/platform-socket.io、@nestjs/jwt、@nestjs/config、@nestjs/throttler、bcryptjs、cookie-parser、class-validator、class-transformer、Multer（经 @nestjs/platform-express）。

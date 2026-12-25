@@ -1,5 +1,7 @@
 # 觅特meet 校园学生交友平台 Implementation Plan
 
+> **工具链执行注记（2026-12-25 实测）**：当前沙箱下 esbuild/tsx/Prisma schema-engine 等通过 Node 子进程管道启动的程序会 EPERM；因此实际工具链为：shared 用 tsc 输出 CJS（web 用 alias 指向 shared/src）；前端 Vite 8.4.6 + Vitest 5.1.2（pool: 'threads'，config 放 apps/web）；API 用 tsc 构建、ts-node 开发/seed、Jest --runInBand；SQLite 结构用 apps/api/prisma/schema.sql 经 Node 内置 node:sqlite 应用（scripts/db-deploy.mjs），不使用 prisma migrate；Prisma 只跑 generate。依赖已安装（pnpm 11，nodeLinker: hoisted，root node_modules）。禁止新增依赖或使用 esbuild/tsx/tsup/nest CLI/Vite 7；不使用 git 写操作。其余契约不变。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Executed in this session with Agent Teams; steps use checkbox syntax for tracking. The design spec is the single source of behavior: docs/superpowers/specs/2026-12-25-meet-campus-friend-platform-design.md.
 
 **Goal:** 交付可本地运行、可演示、可测试的「觅特meet」PC Web 校园交友平台，覆盖注册/资料引导、自选条件扭蛋配对、关注互关、实时私聊、每日打卡与共享成就卡、校园圈与互动、通知、举报处理与轻量管理后台，并按 Git/CHANGELOG 约定记录功能改动。
