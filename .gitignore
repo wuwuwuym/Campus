@@ -28,6 +28,9 @@ test-results/
 playwright-report/
 .vitest/
 
+# Agent workspace / SDD scratch
+.superpowers/
+
 # Editors and OS
 .DS_Store
 Thumbs.db
