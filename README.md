@@ -1,0 +1,162 @@
+# 觅特meet · 校园学生交友平台
+
+> 校园同频，觅见搭子。
+
+「觅特meet」是面向大学生的 PC Web 校园交友平台：用「学校 + 学号 + 密码」进入，完善 MBTI、星座、性格与爱好后，在可自选条件的扭蛋机里抽取同频搭子；互相关注解锁私聊，每日互动打卡解锁共享成就卡；校园圈支持图文与短视频动态、点赞、评论、引用转发与关注。项目定位为个人 / 课程 / 毕设作品，本地单机运行与答辩演示优先。
+
+- 设计规格：[docs/superpowers/specs/2026-12-25-meet-campus-friend-platform-design.md](docs/superpowers/specs/2026-12-25-meet-campus-friend-platform-design.md)
+- 实施计划：[docs/superpowers/plans/2026-12-25-meet-campus-friend-platform-implementation-plan.md](docs/superpowers/plans/2026-12-25-meet-campus-friend-platform-implementation-plan.md)
+- 接口说明：[docs/api.md](docs/api.md)（后端产出后生成）
+- 数据模型：[docs/database.md](docs/database.md)
+- 演示账号与路径：[docs/demo-accounts.md](docs/demo-accounts.md)
+- 变更记录：[CHANGELOG.md](CHANGELOG.md)
+
+## 功能一览
+
+- **学号白名单与资料引导**：4 所虚构学校；预置学号白名单，管理员可单条添加或 CSV 批量导入；注册后三步引导完善资料；生日自动计算星座；头像上传；资料不完善不能进入主功能。
+- **缘分扭蛋**：自由组合 MBTI / 星座 / 性格 / 爱好四项条件，每项可选「不限 / 优先 / 必须」；完全契合 = 四项必须；优先按权重提升被抽中概率；必须为硬过滤；性别偏好双向生效；优先避开已关注与最近 5 次抽到的人；无候选给出放宽建议且不自动放宽；不限次数；最近 10 条记录可回看。
+- **扭蛋机与泡泡机**：手绘扭蛋机状态机（点击 → 摇机、掉蛋 → 点击开壳 → 揭晓结果卡）；可点击吹泡泡、可戳破的泡泡机；氛围泡泡、3D 倾斜结果卡 / 成就卡、点赞泡泡、关注三态等；支持 prefers-reduced-motion 降级。
+- **关注与互关**：结果卡、动态、个人主页都能关注；互相关注即解锁私聊；取消关注后历史只读，重新互关恢复；取关 / 关注 / 点赞 / 打卡等均幂等。
+- **实时私聊**：Socket.IO 实时消息；文本、系统表情、图片；历史分页、未读角标、已读；会话列表包含互关空会话与只读历史；页面不可见时不误标已读。
+- **每日打卡与成就卡**：每位互关好友每天 1 次；需当天双方各发过至少一条消息；累计 3 / 7 / 15 / 30 次解锁「同频初遇 / 默契冒泡 / 心动气泡 / 长伴星球」4 张共享卡片；漏打卡不清零；解锁时双方获得卡片并通知对方。
+- **校园圈**：默认同校圈、可切全站广场；文字 + 最多 9 图或 1 条短视频（不混用）；点赞、扁平评论、引用转发、关注作者；删除 / 下架 / 引用不可用占位；本地敏感词、举报与管理员处理。
+- **站内通知**：关注、互关、点赞、评论、引用转发、成就、举报处理结果；未读 / 已读 / 全部已读；Socket 实时推送。
+- **管理后台**：独立管理员登录；概览统计；学校与白名单（单条、CSV 导入、删除未使用、已使用保护）；用户搜索与禁用 / 启用；举报处理（下架 / 驳回并通知举报人）。
+
+## 技术架构
+
+    Campus/
+      apps/
+        api/                NestJS 11 + Prisma 6 + SQLite + Socket.IO 4.8
+        web/                Vue 3.5 + Vite 8.4 + Pinia 3 + Vue Router 4 + Naive UI 2 + 自研设计系统
+      packages/
+        shared/             常量、API 类型、匹配/星座/日期/里程碑纯函数
+      scripts/              setup / reset-data / db-deploy
+      docs/                 设计、计划、接口、数据库、演示账号、样例
+      data/                 运行时 SQLite 与上传文件（git 忽略）
+
+- **共享包**：packages/shared 用 tsc 输出 CommonJS；后端直接 require；前端通过 Vite alias 引用 packages/shared/src，类型完全贯通。
+- **数据库**：SQLite 文件 data/meet.db；表结构由 apps/api/prisma/schema.sql 描述，经 Node 内置 node:sqlite 应用（scripts/db-deploy.mjs）；Prisma 负责生成 Client 与 Node-API 查询引擎，不使用 Prisma Migrate / schema-engine。Prisma schema 与 schema.sql 保持字段/约束/索引一致。
+- **API 与实时**：REST 前缀 /api；错误统一 { error: { code, message, details? } }；Socket.IO 仅由服务端推送 chat:message 与 notification:new，消息写入仍以 REST 为准。
+- **会话**：用户 Cookie meet_session、管理员 Cookie meet_admin_session；HttpOnly + SameSite=Lax + 7 天；用户与管理员不同 JWT secret；每次鉴权查库，禁用即时失效。
+- **上传**：本地 data/uploads/{avatar,post-image,post-video,chat-image}/；服务端按文件头识别格式并校验大小与用途；随机 UUID 文件名；种子媒体使用 seed- 前缀文件名；/uploads 静态托管（nosniff、视频 Range）。
+- **前端**：自研奶油手账 × 扭蛋星球设计系统（tokens.css）；本地 SVG/CSS 品牌字标、扭蛋机、泡泡机、贴纸与空状态；动效以 CSS 与 Web Animations 手写，不引入重库、不加载在线字体或图片。
+
+### 技术栈与版本
+
+- 运行时：Node.js ≥ 22.12（开发与验证使用 Node 24.15），pnpm 11，Git。
+- 后端：NestJS 11.2.15、Prisma 6.19.3、SQLite、Socket.IO 4.8.4、bcryptjs 3、class-validator、Jest 29 + ts-jest + Supertest。
+- 前端：Vue 3.5.48、Vite 8.4.6（Rolldown/Oxc）、Pinia 3.0.4、Vue Router 4.6.5、Naive UI 2.45.3、Axios、socket.io-client 4.8.4、Vitest 5.1.2（pool: threads）+ @vue/test-utils + jsdom。
+- 版本以 pnpm-lock.yaml 为准。仓库使用 pnpm nodeLinker: hoisted，避免 Windows 下 junction 解析问题；构建脚本在 pnpm-workspace.yaml 中显式配置。
+
+## 快速开始
+
+前置：Node.js ≥ 22.12、pnpm 11、Git；Windows 10/11 已验证，现代 Chrome / Edge。首次安装依赖需联网；安装完成后运行与演示不依赖外部网络（上传自备视频 / 图片除外）。
+
+1. 安装依赖
+
+        pnpm install
+
+2. 初始化（生成 apps/api/.env、补齐 Prisma 查询引擎、生成 Prisma Client、初始化 SQLite 并写入演示数据）
+
+        pnpm setup
+
+   - pnpm 11 下 Prisma 引擎的安装脚本被显式关闭；setup 会直接执行 @prisma/engines 的 postinstall 补齐引擎，再执行 prisma generate 与种子写入。
+   - 首次 setup 会创建 data/meet.db 与 data/uploads；已存在数据库时跳过重置。需要重建演示数据时执行 pnpm db:reset。
+
+3. 启动开发环境
+
+        pnpm dev
+
+   - Web：http://localhost:5173 （Vite 代理 /api、/uploads、/socket.io 到 127.0.0.1:3000）
+   - API：http://localhost:3000 （健康检查 /api/health）
+
+4. 生产 / 演示模式（单端口）
+
+        pnpm build
+        pnpm start
+
+   - 访问 http://localhost:3000 ；Nest 托管前端 dist、/api、/uploads、/socket.io，SPA 深链回退 index.html。
+   - 管理后台：http://localhost:3000/admin/login
+
+## 演示账号
+
+- 主演示账号：青禾大学 · 学号 20230101 · 昵称「林小满」；密码 Meet@123456
+- 关键搭子：临江大学 20230201「陈一诺」；星屿大学 20230301「周予安」；密码 Meet@123456
+- 管理员：admin / MeetAdmin@123456（管理后台）
+- 未使用学号（用于演示注册）：如青禾大学 20239001、临江大学 20239001 等，每校 20239001 / 20239002 / 20239003
+- 完整 32 个演示账号、推荐演示路径与 CSV 示例说明：[docs/demo-accounts.md](docs/demo-accounts.md)
+- 演示媒体：16 头像与 8 张配图由本地 Pillow 绘制；短视频为 MDN CC0 示例 flower.mp4（CC0 1.0，本地保存，非校园画面，仅作短视频播放演示），来源与许可见 [docs/demo-accounts.md](docs/demo-accounts.md)
+
+演示密码与管理员账号可在 apps/api/.env 中通过 DEMO_USER_PASSWORD、DEMO_ADMIN_USERNAME、DEMO_ADMIN_PASSWORD 覆盖（修改后重建种子生效）。演示数据含：4 所学校、32 个完整用户、12 个未使用学号、互关 / 单向关注、未读聊天、7 次与 2 次历史打卡进度、已解锁 3/7 成就卡、15 条原创（含 1 条已删除）+ 4 条引用转发、2 条待处理举报 + 1 条已处理举报、未读通知等。
+
+## 常用命令
+
+| 命令 | 作用 |
+| --- | --- |
+| pnpm setup | 首次初始化：.env、Prisma 引擎、Prisma generate、SQLite 结构、演示数据；已有 DB 不重置 |
+| pnpm dev | 开发启动：构建 shared，并行启动 API（3000）与 Web（5173） |
+| pnpm build | 构建 shared、Web（vue-tsc + Vite）与 API（tsc） |
+| pnpm start | 生产模式启动 API，单端口 3000 托管前端与上传 |
+| pnpm typecheck | shared / API / Web 类型检查（tsc 与 vue-tsc） |
+| pnpm test | 依次运行 API（Jest --runInBand）与 Web（Vitest threads）测试 |
+| pnpm test:api / pnpm test:web | 单端测试 |
+| pnpm verify | typecheck + test + build，交付前完整验证 |
+| pnpm db:seed | 清空全部业务表并重建演示数据，清理并重写种子媒体（破坏性） |
+| pnpm db:reset | 删除 data/meet.db 与 data/uploads，应用 schema.sql 并重建演示数据（破坏性） |
+
+数据位置：
+
+- 数据库：data/meet.db（可用任意 SQLite 工具查看）
+- 上传 / 种子媒体：data/uploads/{avatar,post-image,post-video,chat-image}/
+- 种子源文件：apps/api/prisma/seed-assets/**（入库）
+- 测试数据：每次测试在 data/test/ 或系统临时目录创建独立数据库与上传目录，结束后清理，不读写 data/meet.db 与 data/uploads
+
+## 关键业务规则速查
+
+- **匹配**：四项均必填，模式 IGNORE / PREFER / REQUIRE；必须门槛 MBTI ≥75（四维至少 3 维）、星座 ≥85（同元素 85、相生元素 100）、性格 ≥60（至少 1 个共同或互补标签）、爱好 ≥60（至少 1 个共同爱好）；同频指数 = 0.30×MBTI + 0.15×星座 + 0.25×性格 + 0.30×爱好；优先权重 = 1 + 2×Σ(优先维度得分/100)。
+- **扭蛋**：硬条件候选 → 排除已关注 + 最近 5 次抽到 → 非空则按权重抽，空则回退全部硬条件候选 → 空则 422 NO_MATCH_CANDIDATES，不写记录；每次成功写 MatchDraw；历史只显示当前可用目标与实时关系。
+- **互关与聊天**：发送消息与打卡需要互关；历史在取关后只读；重新互关恢复；未互关且无历史不可读；管理员不可读私聊；消息按 pairKey 聚合；未读以 lastReadMessageId 计算。
+- **打卡**：当天双方各至少发过一条 TEXT / IMAGE 消息；任一方可登记；每对每天唯一；累计次数 = Checkin 行数；门槛 3 / 7 / 15 / 30；双方共享成就；伙伴收到通知。
+- **动态**：原创文字 0–1000；最多 9 图或 1 视频（不混用）；引用转发仅可转发 ACTIVE 原创、无媒体、转发语 0–300；转发是独立动态且有独立点赞 / 评论；原动态不可用时引用占位；评论最新优先、1–300；举报同一用户对同一目标仅一次；管理员处理通知举报人。
+- **禁用用户**：立即失效会话与 Socket、禁止登录 / 匹配 / 关注 / 聊天 / 打卡 / 发布；其动态、评论、引用内容隐藏；启用后恢复。管理员不删除用户，只禁用 / 启用。
+- **隐私**：公开资料不返回学号、出生日期、期望性别、密码；学号只在本人资料设置与管理员列表中显示；管理员不可读私聊；日志不打印密码 / JWT / 完整聊天。
+
+## 测试与验收
+
+- 自动化：API 领域单测 + API / Socket / 上传集成测试 + 种子校验测试；Web Vitest 组件 / 状态测试；类型检查与构建。统一入口：
+
+        pnpm verify
+
+- 手工验收：规格第 12.2 节清单（注册 → 引导 → 扭蛋动画 / 结果 / 记录 → 关注 / 互关 → 实时聊天 / 未读 / 只读 → 打卡 / 成就 → 动态 / 点赞 / 评论 / 引用转发 → 举报 → 后台 → 禁用 → CSV 导入；无候选与错误；多视口；减少动态）。演示路径见 [docs/demo-accounts.md](docs/demo-accounts.md)。
+- 当前验收记录与 Git 标签见文末「验收与版本记录」。
+
+## Git 与变更记录
+
+- 每个功能性改动独立提交，同步更新 [CHANGELOG.md](CHANGELOG.md)；提交格式 type(scope): 中文摘要，例如 feat(matching)、feat(chat)、feat(web)、test(api)、docs(spec)。
+- 本仓库开发过程遵循规格第 13 节：禁止提交 .env、data 下的数据库 / 上传 / 日志、node_modules、dist、coverage、.superpowers 临时文件；不重写历史、不强制推送。
+- 最终验证通过后打 annotated tag v0.1.0-demo；提交与标签列表见文末。
+- 规格、计划文档也按提交记录：0af8a90（仓库约定）、cbe95f3（设计规格）、a6c2115（实施计划）、6ed7c81（基座与共享契约）。
+
+## 已知限制与第一版不做
+
+- 学校与学号认证为预置白名单与虚构学校，不连接真实教务 / 统一身份认证；知道未使用学号与演示密码即可注册，仅用于课程 / 演示。
+- 本地 SQLite 单实例与本地文件存储；不支持多实例 / 云存储 / CDN；视频时长 ≤60 秒仅前端校验，服务端只限制类型与 50MB，不转码、不服务端解析时长。
+- 不做手机端布局、群聊、语音 / 视频通话、语音消息、消息撤回 / 编辑 / 已读回执 / 正在输入、评论楼中楼、话题 / 热搜 / 收藏、拉黑用户、密码找回、管理员后台创建管理员、后台查看私聊、系统级推送 / 邮件短信、支付、AI 匹配、多语言、暗色主题。
+- 本地演示安全基线：无 CSRF Token（依赖同源 + SameSite=Lax + JSON 写操作）、默认 HTTP（可用 COOKIE_SECURE=true 配 HTTPS）、无 refresh token / 2FA；不适合直接公网生产部署。
+- 取消关注后仅保留只读历史；管理员只处理动态 / 评论举报，不支持恢复已删除内容；举报结果为最终结果，不提供撤销。
+- 星座、MBTI 匹配为趣味参考，不构成心理测评或关系承诺。
+
+## 文档索引
+
+- [设计规格](docs/superpowers/specs/2026-12-25-meet-campus-friend-platform-design.md)
+- [实施计划](docs/superpowers/plans/2026-12-25-meet-campus-friend-platform-implementation-plan.md)
+- [接口说明 docs/api.md](docs/api.md)
+- [数据库说明 docs/database.md](docs/database.md)
+- [演示账号与路径 docs/demo-accounts.md](docs/demo-accounts.md)
+- [白名单导入示例 docs/samples/whitelist-import.csv](docs/samples/whitelist-import.csv)
+- [变更记录 CHANGELOG.md](CHANGELOG.md)
+
+## 验收与版本记录
+
+（最终验证完成后在此记录 pnpm verify 结果、种子校验结果、QA 结论、提交列表与 v0.1.0-demo 标签；当前开发中。）
