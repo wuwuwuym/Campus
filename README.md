@@ -9,6 +9,7 @@
 - 接口说明：[docs/api.md](docs/api.md)（后端产出后生成）
 - 数据模型：[docs/database.md](docs/database.md)
 - 演示账号与路径：[docs/demo-accounts.md](docs/demo-accounts.md)
+- 作品介绍：[作品介绍.md](作品介绍.md)（Word：[觅特meet-作品介绍.docx](觅特meet-作品介绍.docx) · PDF：[觅特meet-作品介绍.pdf](觅特meet-作品介绍.pdf)）
 - 变更记录：[CHANGELOG.md](CHANGELOG.md)
 
 ## 功能一览
@@ -161,6 +162,9 @@
 - [数据库说明 docs/database.md](docs/database.md)
 - [演示账号与路径 docs/demo-accounts.md](docs/demo-accounts.md)
 - [白名单导入示例 docs/samples/whitelist-import.csv](docs/samples/whitelist-import.csv)
+- [作品介绍文档 作品介绍.md](作品介绍.md)（[Word](觅特meet-作品介绍.docx) · [PDF](觅特meet-作品介绍.pdf)）
+- [界面截图 功能截图/](功能截图)（7 张本地实拍：落地页、扭蛋机、资料维护、消息、校园圈、成就、管理后台）
+- [项目说明 项目说明.txt](项目说明.txt)
 - [变更记录 CHANGELOG.md](CHANGELOG.md)
 
 ## 验收与版本记录

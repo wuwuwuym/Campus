@@ -13,6 +13,7 @@
 - 落地页 V2（2026-12-26）：本地种子插画 10 件（约 1.31MB）用于 Hero 漂浮手账拼贴、功能区迷你界面、手账内页预览与手账摘录；新组件 LandingMarquee / FeatureVisual / LandingShowcase / LandingNotes；Hero 演示头像带与底部 CTA 头像团
 - 手账内页交互：四页签切换与方向键 / Home / End 焦点管理；互关聊天快捷回复、输入中三点与 820ms 回复（减少动态时立即回复）；打卡印章 / 成就进度；校园圈三图动态；新增测试 landing-showcase.spec.ts（6 项）
 - 文档：docs/superpowers/specs/2026-12-26-landing-page-v2-design.md、docs/superpowers/plans/2026-12-26-landing-page-v2-plan.md
+- 作品介绍文档（2026-12-26）：作品介绍.md（约 2.7 万字，含项目详情及使用方式、项目亮点、AI 测试技术落地使用情况概述、关键技术与总结/附录）；觅特meet-作品介绍.docx（封面、目录、页眉页脚、表格、7 张内嵌功能截图与品牌配色版式，python-docx 生成）；觅特meet-作品介绍.pdf（29 页）
 
 ### Changed
 
@@ -47,6 +48,7 @@
 - V3.2（2026-12-26）：pnpm verify exit 0；API 14 suites / 117 tests（45.9s，无原生崩溃）；Web 39 files / 347 tests（新增头像兜底单测）；typecheck 与 build 成功；LandingPage 52.39 kB / gzip 17.32 kB
 - V3.2 探针（5174 dev）：landingData live 已含 avatar-lin；landingArt / HeroGacha（currentAvatar）/ Showcase（linAvatar）/ landing.css（lp-card__avatar）200；`/landing/avatar-lin.png` 200 image/png 115737B
 - V3.2 未验证：真实浏览器开蛋后头像显示/圆形裁切需 http://localhost:5174 人工确认（沙箱无 headless）；旧页面强刷或重启 pnpm dev 即可，代码自带兜底；提交为 fix(web): 修复落地页示例卡头像不显示（当前 HEAD）；v0.1.0-demo 仍为 da7a63f
+- 作品介绍文档（2026-12-26）：作品介绍.md 27,477 字符 / 396 行 / 33 个标题；Word 29 页、8 张内嵌图、24 张表（含提示框与代码块）、校验无未转换 Markdown 标记；PDF 29 页 / 2,364,539 字节（%PDF- 通过）；仅文档变更，运行时代码与测试基线不变（Web 39 files / 347 tests；API 14 suites / 117 tests）
 
 ## [0.1.0-demo] - 2026-12-25
 
