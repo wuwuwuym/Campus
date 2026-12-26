@@ -19,10 +19,12 @@
 - 路由：/ 改为公开落地页（guestOnly；游客浏览，已登录按资料状态 → /match 或 /onboarding）；主站 /match /feed /messages /friends /me /profile/:id /notifications 改为顶层 AppShell 包装，URL/name/title/query 保持不变；guard 移除根路径特判
 - 退出登录（AppShell / 我的主页）回到 /；AuthLayout 品牌区新增「返回首页」入口；main.ts 引入 landing.css；移除未使用的 RootPage 占位
 - 落地页 V2 视觉重排：功能区 2 大 + 3 小 bento 与迷你界面视觉、指针光斑；Hero 泡泡位置与巨型 meet 水印；导航 3 锚点（新增手账内页）、页脚探索 4 锚点与演示校园说明；landing-page.spec.ts 断言同步；README/CHANGELOG 验收同步
+- 落地页 V3 视觉微调：滚动缎带由深墨底改为暖色纸胶带渐变 + 纸点纹（文字墨色/深品牌色，星点墨色）；Hero 星球 meet 缩为右上独立徽章、舞台顶部留白 116px 让机器下移；漂浮卡与可戳泡泡重排；/match 主站扭蛋机场景 330→368px、gacha max 372px、网格 1.14fr/0.86fr（条件/泡泡机列略收）；landing-page.spec 新增两处 meet 断言；README/规格 V3 同步
 
 ### Fixed
 
 - 修复侧栏底部账号菜单（上拉列表）被 `.app-sidebar { overflow: hidden }` 横向裁切：`.side-user .menu` 改为右对齐触发按钮（`right: 0` / `left: auto`）并限制宽度在侧栏内（shell.css）；其他 `.menu--right/left` 不受影响
+- 修复落地页两处 meet 被遮挡：扭蛋机底栏 meet 与星标重叠且紧邻出蛋口（星标移至摇柄左侧 M265 350，meet 移至 x110/22px）；星球 meet 被球舱/拍立得盖住（移为右上 166px 独立徽章，各级断点 padding-top 106/100/92/86 保证高于机器顶部；≤900 隐藏漂浮卡但保留 meet）
 
 ### Verified
 
@@ -33,6 +35,9 @@
 - V2（2026-12-26）：pnpm verify exit 0；API 14 suites / 117 tests（43.2s，本次无原生崩溃）；Web 39 files / 346 tests（新增 landing-showcase 6）；typecheck 与 build 成功；LandingPage 分包 52.12 kB / gzip 17.19 kB
 - V2 运行态探针（5174 已有 dev 服务）：`/landing/avatar-lin.png`、`/landing/post-campus.jpg`、`LandingShowcase.vue`、`LandingNotes.vue`、`landing.css` 200；`/src/styles/shell.css?direct` 已含 `.side-user .menu` 的 `right: 0 / left: auto`；10 个 landing 素材进入构建产物
 - V2 未验证：真实浏览器像素级视觉 / 动效 / 窄屏与账号菜单展开位置需 http://localhost:5174 人工确认（沙箱无 headless）；提交为 448be66（V2 规格/计划/索引）+ feat(web) 重排落地页手账视觉并修复侧栏账号菜单裁切（当前 HEAD）
+- V3（2026-12-26）：pnpm verify exit 0；API 14 suites / 117 tests（45.6s，无原生崩溃）；Web 39 files / 346 tests；typecheck 与 build 成功；LandingPage 52.13 kB / gzip 17.18 kB
+- V3 运行态探针（5174 已有 dev 服务）：landing.css 已含 V3 暖色缎带（纸点纹 14px）、match.css 已含 368px / 1.14fr、HeroGacha 含 M265 星标、LandingHero 含 262px 泡泡坐标（HMR 生效）
+- V3 未验证：真实浏览器中 meet 字形与遮挡、暖色缎带观感、/match 放大后的左右栏比例需 http://localhost:5174 人工确认（沙箱无 headless）；提交为 fix(web): 修正落地页 meet 遮挡与缎带配色并放大主站扭蛋机（当前 HEAD）；v0.1.0-demo 仍为 da7a63f
 
 ## [0.1.0-demo] - 2026-12-25
 

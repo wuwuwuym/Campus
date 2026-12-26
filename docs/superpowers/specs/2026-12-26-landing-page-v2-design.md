@@ -109,3 +109,30 @@ Hero 与功能区间新增全宽深墨缎带：校园同频 / 觅见搭子 / 扭
 - 不新增后端接口、状态管理、数据库写入或真实匹配逻辑。
 - 不替换/移动 v0.1.0-demo 标签；不新增依赖；不引入外部媒体。
 - 不把虚构示例包装成真实用户评价或真实数据统计。
+
+## 8. 第三轮反馈修订（V3，2026-12-26）
+
+用户复核后反馈三点：扭蛋机中 meet 字体被遮挡；页面中部滚动缎带背景色与整体不匹配；登录后功能页（/match）的扭蛋机卡片可略微放大。本轮在同一视觉方向内做局部重排，不改变信息架构、路由与数据边界。
+
+### 8.1 meet 遮挡与重排
+- 定位两处 meet：SVG 底栏 meet 原 x=112,y=367（23px）与左侧星标（x≈144–164，y≈350–369）重叠，且紧邻出蛋口（x=170）；星球上的手写 meet 位于旧星球位置（top 5% right 5%，318px），被居中的扭蛋机球舱与右上拍立得叠压。
+- SVG 底栏：meet 移至 x=110、font-size 22、letter-spacing 0.4（约 x110–162），与出蛋口 x170 留约 8 单位；星标移至摇柄左侧（M265 350，约 x255–275，在白色面板内且不碰黑按钮 x250 / 旋钮 x281）；蛋落点、出蛋口、摇柄、指示灯不动。
+- 星球 meet：星球缩为 166px 独立徽章固定在右上（top 0 / right 0，位于扭蛋机后层）；Hero 舞台顶部增加 116px 留白，让扭蛋机从徽章下方开始；meet 用 38px 深墨手写（opacity .86），文字垂直区间约 y64–102，始终高于机器顶部 y116。1024/900/720/480 逐级缩放（星球 150/142/126/114px；字 34/32/28/25px；padding-top 106/100/92/86），保证各级 meet 都在机器上方。
+- 漂浮卡重排（px 定位，避免随展开卡片高度变化）：聊天便签左上（top 20 / left -16，原样）、星球右上、成就胶囊右中（top 190 / right -6）、指数胶囊左中（top 214 / left -8）、拍立得右下（top 340 / right -14）。
+- 五个可戳泡泡改用 px 坐标：同频 top10/left34%、冒泡 top262/right1%、搭子 top156/left-2%、好运 top306/left38%、慢一点 top154/left44%；避开 meet 区与漂浮卡文字，仍保持 z7 在装饰层最上；≤720 仍隐藏搭子/慢一点，≤900 隐藏全部漂浮卡（星球 meet 保留）。
+- 轨道胶囊 2 号下移到 top 27% / right 2%，不压星球下缘。
+
+### 8.2 滚动缎带配色
+- 原深墨底（#2E2438）与奶油手账页反差过大。改为暖色纸胶带：奶油/黄油/珊瑚/紫/薄荷的柔和渐变 + 14px 纸点纹；文字为墨色与抬深的品牌强调色（#a83f2f / mint-deep / #7a5a0d / lilac-deep）；星点墨色 opacity .42；保留墨色描边、偏移阴影、倾斜 -0.8deg、无缝滚动与 hover 暂停；reduced-motion 仍静止。轮播结构与 aria-hidden 不变。
+
+### 8.3 主站扭蛋机放大（/match）
+- .match-stage .gacha__scene 宽 330px（受 .match-stage .gacha max-width 328px 限制）→ 368px（约 +12%）；.match-stage .gacha max-width 328 → 372px。
+- .match-stage__grid 列比 1.06fr / 0.94fr → 1.14fr / 0.86fr，让机器获得更多宽度；条件摘要与等蛋泡泡机保留在右侧、宽度略收（1440 下约 322 → 295px）。卡内 padding、间距、气泡机尺寸与 GachaMachine 自身 SVG 不改，胶囊/星点随场景等比放大。
+- 其他页面（/feed /messages /friends /me 等）不改；登录/注册/落地页未受影响。
+
+### 8.4 测试与验收
+- landing-page.spec 新增 .lp-art__planet-text 与 .lp-gacha__machine text 均为 meet 的断言；其余测试不变；Web 39 files / 346 tests。
+- pnpm verify exit 0（2026-12-26 V3；API 14 suites / 117 tests，45.6s 无崩溃；Web 39/346；build 成功；LandingPage 52.13 kB / gzip 17.18 kB）。
+- 5174 开发服务探针：landing.css 已含 V3 暖色缎带（纸点纹 background-size 14px 14px）；match.css 已含 368px / 1.14fr；HeroGacha 含 M265 星标；LandingHero 含 262px 泡泡坐标（HMR 生效）。
+- 未验证项：真实浏览器中 meet 字形宽度与遮挡关系、暖色缎带观感、/match 扭蛋机放大后的左右栏比例，仍需用户本地确认（沙箱无 headless）。
+

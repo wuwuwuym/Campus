@@ -6040,4 +6040,173 @@ html.lp-scroll-smooth {
   }
 }
 
+/* ==========================================================================
+   V3 · 第三轮反馈微调（2026-12-26）
+   1) 扭蛋机/星球 meet 遮挡：星球 "meet" 移至右上独立徽章区并压在机器上方留白，
+      机器底栏 "meet" 与星标分离、远离蛋口；漂浮卡/泡泡重新排布避开 meet。
+   2) 页面中部滚动缎带：深墨底 → 奶油/黄油/珊瑚/薄荷/紫暖色纸胶带，匹配手账风。
+   ========================================================================== */
+
+.lp-hero__art {
+  min-height: 0;
+  padding: 116px 0 4px;
+}
+
+.lp-art__planet {
+  top: 0;
+  right: 0;
+  width: 166px;
+  box-shadow: 6px 7px 0 rgba(46, 36, 56, 0.13);
+}
+
+.lp-art__planet::before {
+  inset: 10%;
+}
+
+.lp-art__planet::after {
+  inset: 21%;
+}
+
+.lp-art__planet-text {
+  color: var(--ink);
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  opacity: 0.86;
+  transform: rotate(-7deg);
+}
+
+.lp-art__planet-star {
+  top: 14%;
+  right: 16%;
+  color: var(--ink);
+  font-size: 16px;
+  opacity: 0.62;
+}
+
+.lp-art__capsule--2 {
+  top: 27%;
+  right: 2%;
+}
+
+.lp-float--photo {
+  top: 340px;
+  right: -14px;
+}
+
+.lp-float--score {
+  top: 214px;
+  left: -8px;
+}
+
+.lp-float--bubble {
+  top: 190px;
+  right: -6px;
+}
+
+/* 滚动缎带：暖色纸胶带 */
+.lp-marquee {
+  background-color: var(--butter-soft);
+  background-image:
+    radial-gradient(rgba(46, 36, 56, 0.07) 1px, transparent 1.2px),
+    linear-gradient(100deg, var(--butter-soft) 0%, var(--butter) 20%, #ffe3cd 44%, var(--coral-soft) 66%, var(--lilac-soft) 86%, var(--butter-soft) 100%);
+  background-size: 14px 14px, 100% 100%;
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 5px 0 rgba(46, 36, 56, 0.08);
+}
+
+.lp-marquee__item {
+  color: var(--ink);
+}
+
+.lp-marquee__item--0 {
+  color: #a83f2f;
+}
+
+.lp-marquee__item--1 {
+  color: var(--mint-deep, #1e7a6a);
+}
+
+.lp-marquee__item--2 {
+  color: #7a5a0d;
+}
+
+.lp-marquee__item--3 {
+  color: var(--lilac-deep, #5b45b8);
+}
+
+.lp-marquee__star {
+  color: var(--ink);
+  opacity: 0.42;
+}
+
+@media (max-width: 1024px) {
+  .lp-hero__art {
+    padding-top: 106px;
+  }
+
+  .lp-art__planet {
+    width: 150px;
+  }
+
+  .lp-art__planet-text {
+    font-size: 34px;
+  }
+
+  .lp-art__planet-star {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lp-hero__art {
+    padding-top: 100px;
+  }
+
+  .lp-art__planet {
+    width: 142px;
+  }
+
+  .lp-art__planet-text {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .lp-hero__art {
+    padding-top: 92px;
+  }
+
+  .lp-art__planet {
+    width: 126px;
+  }
+
+  .lp-art__planet-text {
+    font-size: 28px;
+  }
+
+  .lp-art__planet-star {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lp-hero__art {
+    padding-top: 86px;
+  }
+
+  .lp-art__planet {
+    width: 114px;
+  }
+
+  .lp-art__planet-text {
+    font-size: 25px;
+  }
+
+  .lp-art__planet-star {
+    font-size: 12px;
+  }
+}
+
 

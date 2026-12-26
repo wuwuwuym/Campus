@@ -47,7 +47,7 @@
 
 .match-stage__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
   gap: 18px;
   align-items: center;
 }
@@ -59,9 +59,14 @@
   min-width: 0;
 }
 
+/* 主站扭蛋机：较首版放大一档（场景 330→368px），条件栏略微收窄 */
 .match-stage .gacha {
-  max-width: 328px;
+  max-width: 372px;
   margin: 0 auto;
+}
+
+.match-stage .gacha__scene {
+  width: min(368px, 100%);
 }
 
 .match-summary {

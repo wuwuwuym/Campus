@@ -48,6 +48,8 @@ describe('公开落地页 LandingPage（方案 A · 手账拼贴 + 侧边扭蛋�
     expect(wrapper.find('.lp-float--photo').text()).toContain('今天的晚霞');
     expect(wrapper.find('.lp-float--score').text()).toContain('同频指数');
     expect(wrapper.find('.lp-float--bubble').text()).toContain('默契冒泡');
+    expect(wrapper.find('.lp-art__planet-text').text()).toBe('meet');
+    expect(wrapper.find('.lp-gacha__machine text').text()).toBe('meet');
     wrapper.unmount();
   });
 

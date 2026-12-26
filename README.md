@@ -206,3 +206,14 @@
 - 未验证项：真实浏览器像素级视觉、动效节奏、窄屏溢出与退出账号菜单展开位置仍需在 http://localhost:5174 人工验收（沙箱不支持 headless 截图）；本迭代无独立 QA 代理评审；数据、接口与路由未改动。
 - 提交：`448be66`（V2 规格、计划与 README 索引）；`feat(web): 重排落地页手账视觉并修复侧栏账号菜单裁切`（当前 HEAD，含组件 / 素材 / CSS / 测试 / README 验收 / CHANGELOG）。`v0.1.0-demo` 仍指向 da7a63f；未移动旧标签。
 
+### 落地页 V3 视觉修正 + 主站扭蛋机放大（2026-12-26）
+
+- 反馈：① 扭蛋机中 meet 字体被遮挡 → 重新排版；② 页面中部滚动缎带背景色与整体不搭 → 换色；③ 登录后功能页的扭蛋机卡片略微放大。
+- meet 重排：SVG 底栏 meet 与左侧星标原本重叠且紧邻出蛋口 → 星标移到摇柄左侧（M265 350），meet 左移缩为 22px（x110，约 x110–162，离出蛋口 170 留白）；星球手写 meet 原先压在扭蛋机球舱/拍立得下 → 缩为 166px 右上独立徽章，Hero 舞台顶部留白 116px，机器从徽章下方开始，meet 字高 38px 深墨，垂直区间始终高于机器顶部；1024/900/720/480 逐级缩放（150/142/126/114px，字 34/32/28/25px），移动端也完整可见。漂浮卡改为聊天左上、成就右中、指数左中、拍立得右下；五个可戳泡泡改用 px 坐标并避开 meet/卡片。
+- 滚动缎带：深墨底改为暖色纸胶带（奶油/黄油/珊瑚/薄荷/紫柔和渐变 + 14px 纸点纹），文字用墨色与抬深的品牌强调色，墨色星点；保留描边/偏移阴影/倾斜 -0.8deg/无缝滚动/hover 暂停/reduced-motion 静止。
+- 主站扭蛋机：`.match-stage .gacha__scene` 330 → 368px（约 +12%），`.match-stage .gacha` max-width 328 → 372px，`.match-stage__grid` 1.06fr/0.94fr → 1.14fr/0.86fr；条件摘要与等蛋泡泡机列略收（1440 下约 322 → 295px），GachaMachine SVG、胶囊/星点随场景等比放大；其他功能页未改。
+- 验证：`pnpm verify` exit 0（2026-12-26 V3；typecheck 全过；API 14 suites / 117 tests，45.6s 无崩溃；Web 39 files / 346 tests，landing-page 新增两处 meet 断言；Web/API build 成功；LandingPage 52.13 kB / gzip 17.18 kB）。5174 开发服务探针：landing.css 已含暖色缎带纸点纹、match.css 已含 368px/1.14fr、HeroGacha 含 M265 星标、LandingHero 含 262px 泡泡坐标（HMR 生效）。
+- 未验证项：真实浏览器下 meet 字形宽度与遮挡关系、暖色缎带观感、/match 放大后的左右栏比例需在 http://localhost:5174 人工确认（沙箱无 headless）；无独立 QA 评审；数据/接口/路由未改动。
+- 提交：`fix(web): 修正落地页 meet 遮挡与缎带配色并放大主站扭蛋机`（当前 HEAD）。`v0.1.0-demo` 仍指向 da7a63f；未移动旧标签。
+
+

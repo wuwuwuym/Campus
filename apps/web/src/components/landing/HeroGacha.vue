@@ -225,8 +225,8 @@ onBeforeUnmount(clearTimers);
         <rect x="92" y="331" width="236" height="58" rx="18" fill="#FFFDF8" stroke="#2E2438" stroke-width="3.4" />
         <rect x="170" y="340" width="80" height="48" rx="22" fill="#2E2438" />
         <path d="M190 352 H230" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round" opacity="0.18" />
-        <text x="112" y="367" fill="#2E2438" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="900" letter-spacing="0.5">meet</text>
-        <path d="M154 350 l3.2 6.4 7 1 -5 4.9 1.2 7 -6.4 -3.4 -6.4 3.4 1.2 -7 -5 -4.9 7 -1z" fill="#FFD469" stroke="#2E2438" stroke-width="1.8" stroke-linejoin="round" />
+        <text x="110" y="367" fill="#2E2438" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="900" letter-spacing="0.4">meet</text>
+        <path d="M265 350 l3.2 6.4 7 1 -5 4.9 1.2 7 -6.4 -3.4 -6.4 3.4 1.2 -7 -5 -4.9 7 -1z" fill="#FFD469" stroke="#2E2438" stroke-width="1.8" stroke-linejoin="round" />
         <circle cx="296" cy="359" r="15" fill="#FFD469" stroke="#2E2438" stroke-width="3.2" />
         <path d="M296 351 V367 M291 356 H301" stroke="#2E2438" stroke-width="2.6" stroke-linecap="round" opacity="0.55" />
         <g fill="#FFD469" stroke="#2E2438" stroke-width="2.6" stroke-linejoin="round">

@@ -13,11 +13,11 @@ interface PopBubble {
 }
 
 const POP_BUBBLES: readonly PopBubble[] = [
-  { id: 1, text: '同频', style: { top: '1%', left: '34%', '--size': '54px', '--tone': 'rgba(255, 212, 105, 0.9)', '--rot': '-7deg' } },
-  { id: 2, text: '冒泡', style: { top: '29%', right: '2%', '--size': '52px', '--tone': 'rgba(168, 216, 240, 0.92)', '--rot': '6deg' } },
-  { id: 3, text: '搭子', style: { top: '23%', left: '-1%', '--size': '48px', '--tone': 'rgba(185, 167, 255, 0.82)', '--rot': '-4deg' } },
-  { id: 4, text: '好运', style: { top: '52%', left: '40%', '--size': '50px', '--tone': 'rgba(255, 123, 103, 0.62)', '--rot': '8deg' } },
-  { id: 5, text: '慢一点', style: { top: '37%', left: '41%', '--size': '50px', '--tone': 'rgba(95, 199, 178, 0.72)', '--rot': '-2deg' } },
+  { id: 1, text: '同频', style: { top: '10px', left: '34%', '--size': '54px', '--tone': 'rgba(255, 212, 105, 0.9)', '--rot': '-7deg' } },
+  { id: 2, text: '冒泡', style: { top: '262px', right: '1%', '--size': '52px', '--tone': 'rgba(168, 216, 240, 0.92)', '--rot': '6deg' } },
+  { id: 3, text: '搭子', style: { top: '156px', left: '-2%', '--size': '48px', '--tone': 'rgba(185, 167, 255, 0.82)', '--rot': '-4deg' } },
+  { id: 4, text: '好运', style: { top: '306px', left: '38%', '--size': '50px', '--tone': 'rgba(255, 123, 103, 0.62)', '--rot': '8deg' } },
+  { id: 5, text: '慢一点', style: { top: '154px', left: '44%', '--size': '50px', '--tone': 'rgba(95, 199, 178, 0.72)', '--rot': '-2deg' } },
 ];
 
 const prefersReduced = useReducedMotion();
