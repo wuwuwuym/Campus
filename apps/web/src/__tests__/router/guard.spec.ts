@@ -36,12 +36,13 @@ describe('路由访问决策（规格 8.1）', () => {
     ).toEqual({ path: '/onboarding' });
   });
 
-  it('根路径：未登录 → /login；未完善 → /onboarding；已完善 → /match', () => {
-    expect(resolveAccess(profileRoute, snapshot({ currentPath: '/', currentFullPath: '/' }))).toEqual({ path: '/login' });
+  it('公开落地页（guestOnly）：未登录放行；已登录按资料状态跳 /match 或 /onboarding', () => {
+    const landing = noFlags({ guestOnly: true });
+    expect(resolveAccess(landing, snapshot({ currentPath: '/', currentFullPath: '/' }))).toBe(true);
+    expect(resolveAccess(landing, loggedIn({ currentPath: '/', currentFullPath: '/' }))).toEqual({ path: '/match' });
     expect(
-      resolveAccess(profileRoute, snapshot({ isLoggedIn: true, onboardingCompleted: false, currentPath: '/', currentFullPath: '/' })),
+      resolveAccess(landing, snapshot({ isLoggedIn: true, onboardingCompleted: false, currentPath: '/', currentFullPath: '/' })),
     ).toEqual({ path: '/onboarding' });
-    expect(resolveAccess(profileRoute, loggedIn({ currentPath: '/', currentFullPath: '/' }))).toEqual({ path: '/match' });
   });
 
   it('需资料完善页：未登录带 redirect；已登录未完善 → /onboarding；已完善放行', () => {
@@ -55,13 +56,15 @@ describe('路由访问决策（规格 8.1）', () => {
     expect(resolveAccess(profileRoute, loggedIn({ currentPath: '/feed', currentFullPath: '/feed' }))).toBe(true);
   });
 
-  it('未登录访问需登录页时不把 / 或登录页作为 redirect', () => {
+  it('未登录访问需登录页时带 redirect；/ 作为公开落地页不再由守卫强制去登录', () => {
     expect(resolveAccess(profileRoute, snapshot({ currentPath: '/match', currentFullPath: '/match' }))).toEqual({
       path: '/login',
       query: { redirect: '/match' },
     });
-    // 根路径已单独处理，不带 redirect
-    expect(resolveAccess(profileRoute, snapshot({ currentPath: '/', currentFullPath: '/' }))).toEqual({ path: '/login' });
+    expect(resolveAccess(profileRoute, snapshot({ currentPath: '/feed?scope=all', currentFullPath: '/feed?scope=all' }))).toEqual({
+      path: '/login',
+      query: { redirect: '/feed?scope=all' },
+    });
   });
 
   it('/onboarding：已登录未完善放行；已完善 → /match；未登录 → /login 带 redirect', () => {

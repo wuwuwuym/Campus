@@ -4,7 +4,17 @@ import { useAdminStore } from '@/stores/admin';
 import { useAuthStore } from '@/stores/auth';
 import { accessFlagsFromMatched, resolveAccess } from './guard';
 
+const AppShell = () => import('@/components/shell/AppShell.vue');
+
 const routes: RouteRecordRaw[] = [
+  /* ---------- 公开落地页（游客先看到；已登录由 guestOnly 引导进主站） ---------- */
+  {
+    path: '/',
+    name: 'landing',
+    component: () => import('@/pages/LandingPage.vue'),
+    meta: { guestOnly: true },
+  },
+
   /* ---------- 访客页 ---------- */
   {
     path: '/login',
@@ -31,56 +41,92 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, onboardingRedirect: true, title: '编辑资料' },
   },
 
-  /* ---------- 主应用（AppShell 布局） ---------- */
+  /* ---------- 主站：顶层 AppShell 包装，保持既有 URL / name / meta.title ---------- */
   {
-    path: '/',
-    component: () => import('@/components/shell/AppShell.vue'),
+    path: '/match',
+    component: AppShell,
     meta: { requiresAuth: true, requiresProfile: true },
     children: [
       {
         path: '',
-        name: 'root',
-        component: () => import('@/pages/RootPage.vue'),
-        meta: { title: '' },
-      },
-      {
-        path: 'match',
         name: 'match',
         component: () => import('@/pages/MatchPage.vue'),
         meta: { title: '缘分扭蛋' },
       },
+    ],
+  },
+  {
+    path: '/feed',
+    component: AppShell,
+    meta: { requiresAuth: true, requiresProfile: true },
+    children: [
       {
-        path: 'feed',
+        path: '',
         name: 'feed',
         component: () => import('@/pages/FeedPage.vue'),
         meta: { title: '校园圈' },
       },
+    ],
+  },
+  {
+    path: '/messages/:peerId(\\d+)?',
+    component: AppShell,
+    meta: { requiresAuth: true, requiresProfile: true },
+    children: [
       {
-        path: 'messages/:peerId(\\d+)?',
+        path: '',
         name: 'messages',
         component: () => import('@/pages/MessagesPage.vue'),
         meta: { title: '消息' },
       },
+    ],
+  },
+  {
+    path: '/friends',
+    component: AppShell,
+    meta: { requiresAuth: true, requiresProfile: true },
+    children: [
       {
-        path: 'friends',
+        path: '',
         name: 'friends',
         component: () => import('@/pages/FriendsPage.vue'),
         meta: { title: '搭子与成就' },
       },
+    ],
+  },
+  {
+    path: '/me',
+    component: AppShell,
+    meta: { requiresAuth: true, requiresProfile: true },
+    children: [
       {
-        path: 'me',
+        path: '',
         name: 'me',
         component: () => import('@/pages/MePage.vue'),
         meta: { title: '我的主页' },
       },
+    ],
+  },
+  {
+    path: '/profile/:id(\\d+)',
+    component: AppShell,
+    meta: { requiresAuth: true, requiresProfile: true },
+    children: [
       {
-        path: 'profile/:id(\\d+)',
+        path: '',
         name: 'profile',
         component: () => import('@/pages/ProfilePage.vue'),
         meta: { title: '同学主页' },
       },
+    ],
+  },
+  {
+    path: '/notifications',
+    component: AppShell,
+    meta: { requiresAuth: true, requiresProfile: true },
+    children: [
       {
-        path: 'notifications',
+        path: '',
         name: 'notifications',
         component: () => import('@/pages/NotificationsPage.vue'),
         meta: { title: '通知' },
@@ -149,13 +195,7 @@ router.beforeEach(async (to) => {
   if ((flags.requiresAdmin || flags.adminGuestOnly) && !admin.checked) {
     await admin.ensureAdmin();
   }
-  if (
-    flags.requiresAuth ||
-    flags.guestOnly ||
-    flags.onboardingOnly ||
-    flags.onboardingRedirect ||
-    to.path === '/'
-  ) {
+  if (flags.requiresAuth || flags.guestOnly || flags.onboardingOnly || flags.onboardingRedirect) {
     if (!auth.loaded) await auth.ensureLoaded();
   }
 
@@ -177,13 +217,11 @@ router.afterEach((to, from) => {
   if (import.meta.env.MODE === 'test' || typeof window === 'undefined') return;
   if (to.path !== from.path) {
     window.scrollTo(0, 0);
-    if (to.path !== '/') {
-      // 路由切换后焦点回到主标题（页面标题带 data-page-heading 与 tabindex=-1）
-      setTimeout(() => {
-        const heading = document.querySelector<HTMLElement>('[data-page-heading]');
-        if (heading) heading.focus({ preventScroll: true });
-      }, 0);
-    }
+    // 路由切换后焦点回到主标题（页面标题带 data-page-heading 与 tabindex=-1；落地页 H1 同样标记）
+    setTimeout(() => {
+      const heading = document.querySelector<HTMLElement>('[data-page-heading]');
+      if (heading) heading.focus({ preventScroll: true });
+    }, 0);
   }
 });
 

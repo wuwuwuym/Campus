@@ -17,6 +17,7 @@ import './styles/chat.css';
 import './styles/friends.css';
 import './styles/profile.css';
 import './styles/notifications.css';
+import './styles/landing.css';
 import './styles/admin.css';
 
 const app = createApp(App);

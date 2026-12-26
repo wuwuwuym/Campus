@@ -93,8 +93,8 @@ function redirectQuery(currentFullPath: string): Record<string, string> | undefi
 /**
  * 纯函数路由访问决策（规格 8.1）：
  * - 管理路由：无管理员会话 → /admin/login；管理登录页已登录 → /admin
- * - 根路径：未登录 → /login；未完善 → /onboarding；已完善 → /match
- * - 访客页：已登录 → 按资料状态跳 /match 或 /onboarding
+ * - 公开落地页（/，guestOnly）：未登录放行；已登录按资料状态 → /match 或 /onboarding
+ * - 访客页（含公开落地页）：已登录 → 按资料状态跳 /match 或 /onboarding
  * - 引导页：已完善 → /match；未登录 → /login（带 redirect）
  * - 需登录页：未登录 → /login?redirect=...；需完善而未完善 → /onboarding
  */
@@ -106,12 +106,6 @@ export function resolveAccess(flags: AccessFlags, snapshot: GuardSnapshot): Guar
   }
   if (flags.adminGuestOnly) {
     return snapshot.isAdmin ? { path: '/admin' } : true;
-  }
-
-  if (currentPath === '/') {
-    if (!snapshot.isLoggedIn) return { path: '/login' };
-    if (!snapshot.onboardingCompleted) return { path: '/onboarding' };
-    return { path: '/match' };
   }
 
   if (flags.guestOnly) {

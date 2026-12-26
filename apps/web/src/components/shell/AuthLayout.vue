@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { BookOpen, HeartHandshake, Sparkles } from 'lucide-vue-next';
+import { RouterLink } from 'vue-router';
+import { ArrowLeft, BookOpen, HeartHandshake, Sparkles } from 'lucide-vue-next';
 import BrandWordmark from '@/components/brand/BrandWordmark.vue';
 import BubbleField from '@/components/motion/BubbleField.vue';
 
@@ -19,7 +20,13 @@ withDefaults(
 
     <section class="auth-brand" aria-label="觅特meet 品牌介绍">
       <div class="auth-brand__top">
-        <BrandWordmark size="lg" tone="ink" />
+        <RouterLink to="/" class="auth-brand__home" aria-label="返回觅特meet首页">
+          <BrandWordmark size="lg" tone="ink" />
+        </RouterLink>
+        <RouterLink to="/" class="auth-brand__back">
+          <ArrowLeft :size="13" aria-hidden="true" />
+          返回首页
+        </RouterLink>
       </div>
 
       <div class="auth-brand__copy">

@@ -140,7 +140,7 @@ async function confirmLogout(): Promise<void> {
     await auth.logout();
     logoutOpen.value = false;
     toast.success('已退出登录，期待下次再见');
-    await router.replace('/login');
+    await router.replace('/');
   } finally {
     loggingOut.value = false;
   }

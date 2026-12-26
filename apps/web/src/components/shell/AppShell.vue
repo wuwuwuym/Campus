@@ -79,7 +79,7 @@ async function onUserMenu(key: string): Promise<void> {
 async function handleLogout(): Promise<void> {
   await auth.logout();
   toast.success('已退出登录，期待下次再见');
-  await router.replace('/login');
+  await router.replace('/');
 }
 </script>
 
