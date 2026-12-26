@@ -156,6 +156,7 @@
 - [设计规格](docs/superpowers/specs/2026-12-25-meet-campus-friend-platform-design.md)
 - [实施计划](docs/superpowers/plans/2026-12-25-meet-campus-friend-platform-implementation-plan.md)
 - [落地页设计规格](docs/superpowers/specs/2026-12-26-landing-page-design.md) 与 [实施计划](docs/superpowers/plans/2026-12-26-landing-page-implementation-plan.md)
+- [落地页 V2 设计规格](docs/superpowers/specs/2026-12-26-landing-page-v2-design.md) 与 [实施计划](docs/superpowers/plans/2026-12-26-landing-page-v2-plan.md)（视觉重排 + 侧栏退出菜单修复）
 - [接口说明 docs/api.md](docs/api.md)
 - [数据库说明 docs/database.md](docs/database.md)
 - [演示账号与路径 docs/demo-accounts.md](docs/demo-accounts.md)
