@@ -136,3 +136,15 @@ Hero 与功能区间新增全宽深墨缎带：校园同频 / 觅见搭子 / 扭
 - 5174 开发服务探针：landing.css 已含 V3 暖色缎带（纸点纹 background-size 14px 14px）；match.css 已含 368px / 1.14fr；HeroGacha 含 M265 星标；LandingHero 含 262px 泡泡坐标（HMR 生效）。
 - 未验证项：真实浏览器中 meet 字形宽度与遮挡关系、暖色缎带观感、/match 扭蛋机放大后的左右栏比例，仍需用户本地确认（沙箱无 headless）。
 
+## 9. 第四轮反馈修订：滚动缎带无缝轮播与降速（2026-12-26）
+
+用户反馈：中间滚动导航栏应设为轮播并略微降低滚动速度，否则内容滚动完后留下空白。
+
+- 根因：V2/V3 轨道为 2 组 × 1 轮 × 7 条，动画 `translateX(-50%)` / 34s；每组宽约 865px，而 1440/1920 视口下缎带宽度约 1500/1997px，大于一组宽，滚到 -50% 时右侧露出约 500–1100px 空白；同时 34s/轮 ≈ 25.4px/s。
+- 方案：每组内容扩为 **4 轮（28 条）**，轨道 2 组 = **8 轮（56 条，约 6920px）**；动画位移改为 **-12.5%**（恰好 1 轮 ≈ 865px），周期 **40s ≈ 21.6px/s**（较旧 25.4px/s 降约 15%）。任意时刻内容都覆盖至 4K 宽度（最大需 ≈ 位移 865 + 缎带 3994 = 4859px < 6920px），循环点前后图案完全对齐，无跳变、无空白。
+- 保留：暖色纸胶带配色、墨色描边/偏移阴影/倾斜 -0.8deg、hover 暂停、reduced-motion 静止、aria-hidden；新增 data-lp-marquee 标记；DOM 56 条 item + 56 星点（2 组）。
+- 测试：landing-page.spec 新增 56 `.lp-marquee__item` / 56 `.lp-marquee__star` / 2 组 / `.lp-marquee-band` aria-hidden 断言；其余不变（Web 39 files / 346 tests）。
+- 验证：`pnpm verify` exit 0（2026-12-26 V3.1；API 14 suites / 117 tests，47.5s 无崩溃；Web 39/346；typecheck 与 build 成功；LandingPage 分包约 52.23 kB）。5174 开发服务探针：LandingMarquee 源码含 REPEATS/SEQUENCE，landing.css 含 40s 与 translateX(-12.5%)（HMR 生效）。
+- 未验证项：真实浏览器下的轮播速度观感、超宽屏（>2560）是否仍露白需用户本地确认（沙箱无 headless）；其他行为、路由与数据未变。
+
+

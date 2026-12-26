@@ -3179,10 +3179,11 @@ html.lp-scroll-smooth {
   transform: rotate(-0.8deg);
 }
 
+/* 无缝轮播：2 组 × 4 轮内容；每次位移 1 轮（-12.5%），40s ≈ 21.6px/s（旧版 34s/轮 ≈ 25.4px/s，略降速）；8 轮总宽足够 1920/2560/4K 不露白 */
 .lp-marquee__track {
   display: flex;
   width: max-content;
-  animation: lp-marquee-scroll 34s linear infinite;
+  animation: lp-marquee-scroll 40s linear infinite;
 }
 
 .lp-marquee-band:hover .lp-marquee__track {
@@ -3232,7 +3233,7 @@ html.lp-scroll-smooth {
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translateX(-12.5%);
   }
 }
 

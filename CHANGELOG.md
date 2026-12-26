@@ -20,11 +20,13 @@
 - 退出登录（AppShell / 我的主页）回到 /；AuthLayout 品牌区新增「返回首页」入口；main.ts 引入 landing.css；移除未使用的 RootPage 占位
 - 落地页 V2 视觉重排：功能区 2 大 + 3 小 bento 与迷你界面视觉、指针光斑；Hero 泡泡位置与巨型 meet 水印；导航 3 锚点（新增手账内页）、页脚探索 4 锚点与演示校园说明；landing-page.spec.ts 断言同步；README/CHANGELOG 验收同步
 - 落地页 V3 视觉微调：滚动缎带由深墨底改为暖色纸胶带渐变 + 纸点纹（文字墨色/深品牌色，星点墨色）；Hero 星球 meet 缩为右上独立徽章、舞台顶部留白 116px 让机器下移；漂浮卡与可戳泡泡重排；/match 主站扭蛋机场景 330→368px、gacha max 372px、网格 1.14fr/0.86fr（条件/泡泡机列略收）；landing-page.spec 新增两处 meet 断言；README/规格 V3 同步
+- 滚动缎带改为无缝轮播并略降速：每组 4 轮（28 条）× 轨道 2 组（56 条，约 6920px）；每周期位移轨道 -12.5%（1 轮 ≈ 865px）/ 40s ≈ 21.6px/s（旧 34s/轮 ≈ 25.4px/s，降约 15%）；1920/2560/4K 宽度下不露白；hover 暂停、reduced-motion 静止保留；landing-page.spec 增加 56 条内容/星点/2 组/aria-hidden 断言
 
 ### Fixed
 
 - 修复侧栏底部账号菜单（上拉列表）被 `.app-sidebar { overflow: hidden }` 横向裁切：`.side-user .menu` 改为右对齐触发按钮（`right: 0` / `left: auto`）并限制宽度在侧栏内（shell.css）；其他 `.menu--right/left` 不受影响
 - 修复落地页两处 meet 被遮挡：扭蛋机底栏 meet 与星标重叠且紧邻出蛋口（星标移至摇柄左侧 M265 350，meet 移至 x110/22px）；星球 meet 被球舱/拍立得盖住（移为右上 166px 独立徽章，各级断点 padding-top 106/100/92/86 保证高于机器顶部；≤900 隐藏漂浮卡但保留 meet）
+- 修复滚动缎带甩尾露白：原 2 组 × 1 轮（每组约 865px）小于 1440/1920 视口下缎带宽度（约 1500/1997px），位移 -50% 后右侧露白；改为 4 轮/组 + 位移 -12.5% 的无缝周期，并降速约 15%
 
 ### Verified
 
@@ -38,6 +40,9 @@
 - V3（2026-12-26）：pnpm verify exit 0；API 14 suites / 117 tests（45.6s，无原生崩溃）；Web 39 files / 346 tests；typecheck 与 build 成功；LandingPage 52.13 kB / gzip 17.18 kB
 - V3 运行态探针（5174 已有 dev 服务）：landing.css 已含 V3 暖色缎带（纸点纹 14px）、match.css 已含 368px / 1.14fr、HeroGacha 含 M265 星标、LandingHero 含 262px 泡泡坐标（HMR 生效）
 - V3 未验证：真实浏览器中 meet 字形与遮挡、暖色缎带观感、/match 放大后的左右栏比例需 http://localhost:5174 人工确认（沙箱无 headless）；提交为 fix(web): 修正落地页 meet 遮挡与缎带配色并放大主站扭蛋机（当前 HEAD）；v0.1.0-demo 仍为 da7a63f
+- V3.1（2026-12-26）：pnpm verify exit 0；API 14 suites / 117 tests（47.5s，无原生崩溃）；Web 39 files / 346 tests；typecheck 与 build 成功；LandingPage 分包 52.23 kB
+- V3.1 运行态探针（5174 已有 dev 服务）：LandingMarquee 源码含 REPEATS/SEQUENCE、landing.css 含 lp-marquee-scroll 40s 与 translateX(-12.5%)（HMR 生效）
+- V3.1 未验证：真实浏览器轮播速度观感与超宽屏（>2560）是否仍露白需 http://localhost:5174 人工确认（沙箱无 headless）；提交为 fix(web): 将落地页滚动缎带改为无缝轮播并略降速（当前 HEAD）；v0.1.0-demo 仍为 da7a63f
 
 ## [0.1.0-demo] - 2026-12-25
 

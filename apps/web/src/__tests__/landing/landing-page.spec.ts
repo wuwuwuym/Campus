@@ -110,6 +110,11 @@ describe('公开落地页 LandingPage（方案 A · 手账拼贴 + 侧边扭蛋�
     expect(footer.text()).toContain('课程 / 毕设演示项目 · 数据为虚构演示，非真实校园认证');
     expect(wrapper.find('.lp-marquee').text()).toContain('校园同频');
     expect(wrapper.find('.lp-marquee').text()).toContain('扭一颗缘分蛋');
+    // 无缝轮播：每组 4 轮 × 7 条，轨道 2 组 = 56 条，滚动周期内不会露白
+    expect(wrapper.findAll('.lp-marquee__item')).toHaveLength(56);
+    expect(wrapper.findAll('.lp-marquee__star')).toHaveLength(56);
+    expect(wrapper.findAll('.lp-marquee__group')).toHaveLength(2);
+    expect(wrapper.find('.lp-marquee-band').attributes('aria-hidden')).toBe('true');
     expect(wrapper.find('#showcase').findAll('[role="tab"]')).toHaveLength(4);
     const notes = wrapper.find('#notes');
     expect(notes.findAll('.lp-note')).toHaveLength(3);
