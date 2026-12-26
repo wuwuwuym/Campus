@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref } from 'vue';
 import { Egg, RotateCcw, Sparkles } from 'lucide-vue-next';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import { SAMPLE_CARDS } from './landingData';
+import { sampleAvatar } from './landingArt';
 
 type Phase = 'idle' | 'shaking' | 'dropping' | 'ready' | 'opening' | 'opened';
 
@@ -29,6 +30,8 @@ const displayedScore = ref(0);
 const showBurst = ref(false);
 
 const current = computed(() => SAMPLE_CARDS[resultIndex.value]);
+/** 头像以 landingArt 兜底：即使 HMR/缓存里的 landingData 缺少 avatar 字段也不会渲染空 src */
+const currentAvatar = computed(() => sampleAvatar(current.value));
 const busy = computed(() => phase.value === 'shaking' || phase.value === 'dropping' || phase.value === 'opening');
 const isOpened = computed(() => phase.value === 'opened');
 
@@ -265,7 +268,7 @@ onBeforeUnmount(clearTimers);
           <span class="lp-card__no" aria-hidden="true">NO.{{ current.no }}</span>
         </header>
         <div class="lp-card__main">
-          <img class="lp-card__avatar" :src="current.avatar" alt="" width="48" height="48" loading="lazy" />
+          <img class="lp-card__avatar" :src="currentAvatar" alt="" width="48" height="48" decoding="async" />
           <div class="lp-card__who">
             <p class="lp-card__meta">{{ current.mbti }} · {{ current.zodiac }} · {{ current.school }} · {{ current.grade }}</p>
             <h3 class="lp-card__name">{{ current.name }}</h3>

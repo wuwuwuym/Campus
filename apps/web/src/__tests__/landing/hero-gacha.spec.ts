@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { mount } from '@vue/test-utils';
 import HeroGacha from '@/components/landing/HeroGacha.vue';
+import { sampleAvatar } from '@/components/landing/landingArt';
 
 function button(wrapper: ReturnType<typeof mount>) {
   return wrapper.find('.lp-gacha__btn');
@@ -85,6 +86,11 @@ describe('HeroGacha 迷你扭蛋机状态机（本地示例，不调接口）', 
     expect(wrapper.find('.lp-gacha__burst').exists()).toBe(true);
     expect(wrapper.find('.lp-gacha__burst').attributes('aria-hidden')).toBe('true');
     expect(wrapper.find('.lp-card__label').text()).toBe('示例搭子卡 · 本地演示');
+    const avatar = wrapper.find('.lp-card__avatar');
+    expect(avatar.exists()).toBe(true);
+    expect(avatar.attributes('src')).toBe('/landing/avatar-lin.png');
+    expect(avatar.attributes('width')).toBe('48');
+    expect(avatar.attributes('loading')).toBeUndefined();
     expect(wrapper.text()).toContain('林见夏');
     expect(wrapper.text()).toContain('INFJ');
     expect(wrapper.text()).toContain('天秤座');
@@ -103,6 +109,7 @@ describe('HeroGacha 迷你扭蛋机状态机（本地示例，不调接口）', 
     await advance(700);
     expect(wrapper.text()).toContain('林见夏');
     expect(wrapper.find('.lp-card__score-num').text()).toBe('92');
+    expect(wrapper.find('.lp-card__avatar').attributes('src')).toBe('/landing/avatar-lin.png');
 
     await button(wrapper).trigger('click');
     await nextTick();
@@ -116,6 +123,7 @@ describe('HeroGacha 迷你扭蛋机状态机（本地示例，不调接口）', 
     expect(wrapper.text()).toContain('江予辰');
     expect(wrapper.text()).toContain('ENFP');
     expect(wrapper.find('.lp-card__score-num').text()).toBe('88');
+    expect(wrapper.find('.lp-card__avatar').attributes('src')).toBe('/landing/avatar-jiang.png');
 
     await button(wrapper).trigger('click');
     await nextTick();
@@ -126,6 +134,7 @@ describe('HeroGacha 迷你扭蛋机状态机（本地示例，不调接口）', 
     expect(wrapper.text()).toContain('沈星晚');
     expect(wrapper.text()).toContain('INFP');
     expect(wrapper.find('.lp-card__score-num').text()).toBe('95');
+    expect(wrapper.find('.lp-card__avatar').attributes('src')).toBe('/landing/avatar-shen.png');
 
     await button(wrapper).trigger('click');
     await nextTick();
@@ -165,6 +174,14 @@ describe('HeroGacha 迷你扭蛋机状态机（本地示例，不调接口）', 
     expect(vi.getTimerCount()).toBeGreaterThan(0);
     wrapper.unmount();
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('头像兜底：数据缺少 avatar 字段时按示例编号回退本地头像', () => {
+    expect(sampleAvatar({ no: '01' })).toBe('/landing/avatar-lin.png');
+    expect(sampleAvatar({ no: '02' })).toBe('/landing/avatar-jiang.png');
+    expect(sampleAvatar({ no: '03' })).toBe('/landing/avatar-shen.png');
+    expect(sampleAvatar({ no: '01', avatar: '/landing/custom.png' })).toBe('/landing/custom.png');
+    expect(sampleAvatar({})).toBe('/landing/avatar-lin.png');
   });
 
   it('按压中再次点击不会跳过状态机（禁用期间保持 busy）', async () => {

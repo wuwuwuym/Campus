@@ -27,6 +27,7 @@
 - 修复侧栏底部账号菜单（上拉列表）被 `.app-sidebar { overflow: hidden }` 横向裁切：`.side-user .menu` 改为右对齐触发按钮（`right: 0` / `left: auto`）并限制宽度在侧栏内（shell.css）；其他 `.menu--right/left` 不受影响
 - 修复落地页两处 meet 被遮挡：扭蛋机底栏 meet 与星标重叠且紧邻出蛋口（星标移至摇柄左侧 M265 350，meet 移至 x110/22px）；星球 meet 被球舱/拍立得盖住（移为右上 166px 独立徽章，各级断点 padding-top 106/100/92/86 保证高于机器顶部；≤900 隐藏漂浮卡但保留 meet）
 - 修复滚动缎带甩尾露白：原 2 组 × 1 轮（每组约 865px）小于 1440/1920 视口下缎带宽度（约 1500/1997px），位移 -50% 后右侧露白；改为 4 轮/组 + 位移 -12.5% 的无缝周期，并降速约 15%
+- 修复落地页示例卡头像不显示：新增 landingArt.ts 头像兜底映射（按示例 no 回退本地头像，avatar 优先），HeroGacha 的 currentAvatar 与 Showcase 的 linAvatar/shenAvatar 均走 sampleAvatar；.lp-card__avatar 显式 48px 圆形墨边/object-fit cover/阴影（≤480 43px）；结果卡头像去掉 lazy；触发 Vite 失效使 landingData live 模块恢复 avatar 字段
 
 ### Verified
 
@@ -43,6 +44,9 @@
 - V3.1（2026-12-26）：pnpm verify exit 0；API 14 suites / 117 tests（47.5s，无原生崩溃）；Web 39 files / 346 tests；typecheck 与 build 成功；LandingPage 分包 52.23 kB
 - V3.1 运行态探针（5174 已有 dev 服务）：LandingMarquee 源码含 REPEATS/SEQUENCE、landing.css 含 lp-marquee-scroll 40s 与 translateX(-12.5%)（HMR 生效）
 - V3.1 未验证：真实浏览器轮播速度观感与超宽屏（>2560）是否仍露白需 http://localhost:5174 人工确认（沙箱无 headless）；提交为 fix(web): 将落地页滚动缎带改为无缝轮播并略降速（当前 HEAD）；v0.1.0-demo 仍为 da7a63f
+- V3.2（2026-12-26）：pnpm verify exit 0；API 14 suites / 117 tests（45.9s，无原生崩溃）；Web 39 files / 347 tests（新增头像兜底单测）；typecheck 与 build 成功；LandingPage 52.39 kB / gzip 17.32 kB
+- V3.2 探针（5174 dev）：landingData live 已含 avatar-lin；landingArt / HeroGacha（currentAvatar）/ Showcase（linAvatar）/ landing.css（lp-card__avatar）200；`/landing/avatar-lin.png` 200 image/png 115737B
+- V3.2 未验证：真实浏览器开蛋后头像显示/圆形裁切需 http://localhost:5174 人工确认（沙箱无 headless）；旧页面强刷或重启 pnpm dev 即可，代码自带兜底；提交为 fix(web): 修复落地页示例卡头像不显示（当前 HEAD）；v0.1.0-demo 仍为 da7a63f
 
 ## [0.1.0-demo] - 2026-12-25
 

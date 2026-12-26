@@ -1,6 +1,7 @@
 /**
  * 落地页本地示例数据：仅用于迷你扭蛋演示，不读写数据库、不调用匹配接口。
- * 标签 / 爱好取自 packages/shared 的真实词汇；昵称为虚构示例（非种子账号）。
+ * 标签 / 爱好取自 packages/shared 的真实词汇；昵称与头像均为虚构示例（非种子账号）。
+ * 注意：avatar 字段供 HeroGacha / LandingShowcase 使用；消费方另有 landingArt.ts 兜底映射。
  */
 export type SampleTone = 'coral' | 'butter' | 'mint';
 

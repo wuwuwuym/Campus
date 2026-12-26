@@ -225,5 +225,16 @@
 - 未验证项：真实浏览器下的轮播速度观感与超宽屏（>2560）是否仍露白需本地确认（沙箱无 headless）；其他行为、路由与数据未变。
 - 提交：`fix(web): 将落地页滚动缎带改为无缝轮播并略降速`（当前 HEAD）。`v0.1.0-demo` 仍指向 da7a63f；未移动旧标签。
 
+### 落地页 V3.2 · 示例卡头像不显示修复（2026-12-26）
+
+- 反馈：落地页扭蛋开蛋后的示例用户卡片头像不显示。
+- 根因：HeroGacha 结果卡用 `<img :src="current.avatar">`；运行中的 5174 开发服务对 `landingData.ts` 返回了过期转换模块（V2 新增的 avatar 字段未进入 HMR 缓存；实测 live 模块无 avatar），`current.avatar` 为 undefined → `src` 被省略且 alt 为空 → 空白；同时 `.lp-card__avatar` 缺样式（裸图/无圆形描边），且原为 `loading="lazy"`。构建产物已含 avatar 字段与图片，说明资源/构建正常（`/landing/avatar-*.png` 200 image/png，115737B 等）。
+- 修复：新增 `landingArt.ts` 头像兜底映射（avatar 优先，缺失按 no 回退 lin/jiang/shen），HeroGacha 用 `currentAvatar`、Showcase 用 `linAvatar`/`shenAvatar`，均走 `sampleAvatar`；`.lp-card__avatar` 48px 圆形墨边/cover/阴影（≤480 43px）；结果卡头像去 lazy、decoding async；更新 landingData 注释触发 Vite 失效（live 已含 avatar）。
+- 测试：hero-gacha 全流程/循环断言头像 src（lin/jiang/shen）+ 新增 `sampleAvatar` 兜底单测；showcase 断言 `.lp-match__avatar` src；Web 39 files / 347 tests。
+- 验证：`pnpm verify` exit 0（2026-12-26 V3.2；typecheck 全过；API 14 suites / 117 tests，45.9s 无崩溃；Web 39/347；build 成功；LandingPage 52.39 kB / gzip 17.32 kB）。5174 探针：landingData live 含 avatar、landingArt / HeroGacha（currentAvatar）/ Showcase（linAvatar）/ landing.css（lp-card__avatar）/ avatar 均 200（HMR 生效）。
+- 未验证：真实浏览器开蛋后头像显示与圆形裁切需本地确认（沙箱无 headless）；若旧页面仍缓存旧模块，强刷 Ctrl+F5 或重启 pnpm dev；代码自带兜底，不依赖新版数据字段。
+- 提交：`fix(web): 修复落地页示例卡头像不显示`（当前 HEAD）。`v0.1.0-demo` 仍指向 da7a63f；未移动旧标签。
+
+
 
 

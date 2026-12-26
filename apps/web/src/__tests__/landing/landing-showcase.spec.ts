@@ -39,6 +39,8 @@ describe('LandingShowcase 手账内页（四个交互页签 + 演示预览）', 
     expect(panel.attributes('id')).toBe('lp-panel-match');
     expect(panel.attributes('aria-labelledby')).toBe('lp-showcase-tab-match');
     expect(panel.text()).toContain('林见夏');
+    expect(wrapper.find('.lp-match__avatar').attributes('src')).toBe('/landing/avatar-lin.png');
+    expect(wrapper.find('.lp-chat__avatar').exists()).toBe(false);
     expect(panel.text()).toContain('92');
     expect(panel.text()).toContain('同频指数');
     expect(panel.text()).toContain('互关后才解锁私聊与每日打卡');

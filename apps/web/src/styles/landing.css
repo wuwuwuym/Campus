@@ -6210,4 +6210,23 @@ html.lp-scroll-smooth {
   }
 }
 
+/* V3.2 示例卡头像：本地圆形头像，显式尺寸/描边，避免默认裸图、空 src 或加载延迟 */
+.lp-card__avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--coral-soft);
+  object-fit: cover;
+  box-shadow: 2px 2px 0 rgba(46, 36, 56, 0.12);
+}
+
+@media (max-width: 480px) {
+  .lp-card__avatar {
+    width: 43px;
+    height: 43px;
+  }
+}
+
 

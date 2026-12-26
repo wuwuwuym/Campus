@@ -14,9 +14,12 @@ import {
 } from 'lucide-vue-next';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import { SAMPLE_CARDS, type SampleCard } from './landingData';
+import { sampleAvatar } from './landingArt';
 
 const lin = SAMPLE_CARDS[0] as SampleCard;
 const shen = SAMPLE_CARDS[2] as SampleCard;
+const linAvatar = sampleAvatar(lin);
+const shenAvatar = sampleAvatar(shen);
 
 const TABS = [
   { id: 'match', no: '01', label: '缘分扭蛋', sub: '选条件，扭一颗', icon: Egg, url: 'meet / 缘分扭蛋' },
@@ -211,7 +214,7 @@ onBeforeUnmount(() => {
               <div class="lp-match">
                 <article class="lp-match__card">
                   <div class="lp-match__top">
-                    <img class="lp-match__avatar" :src="lin.avatar" alt="" width="58" height="58" loading="lazy" />
+                    <img class="lp-match__avatar" :src="linAvatar" alt="" width="58" height="58" loading="lazy" />
                     <div class="lp-match__who">
                       <h4>{{ lin.name }}</h4>
                       <p>{{ lin.school }} · {{ lin.grade }} · {{ lin.zodiac }}</p>
@@ -250,7 +253,7 @@ onBeforeUnmount(() => {
             <!-- 页 02：互关才聊 -->
             <div v-else-if="active === 'chat'" class="lp-ui lp-ui--chat">
               <header class="lp-chat__head">
-                <img class="lp-chat__avatar" :src="lin.avatar" alt="" width="44" height="44" loading="lazy" />
+                <img class="lp-chat__avatar" :src="linAvatar" alt="" width="44" height="44" loading="lazy" />
                 <div class="lp-chat__who">
                   <h3>{{ lin.name }} <span class="lp-chat__mutual"><Heart :size="10" aria-hidden="true" /> 已互关</span></h3>
                   <p>{{ lin.school }} · 大二 · 今日已互相发言</p>
@@ -261,14 +264,14 @@ onBeforeUnmount(() => {
               <div ref="chatBody" class="lp-chat__body" aria-live="polite">
                 <p class="lp-chat__day hand">今天 · 校园同频手账</p>
                 <div class="lp-bubble lp-bubble--left">
-                  <img :src="lin.avatar" alt="" width="24" height="24" loading="lazy" />
+                  <img :src="linAvatar" alt="" width="24" height="24" loading="lazy" />
                   <p>晚上一起去图书馆吗？靠窗的位置我占到啦。</p>
                 </div>
                 <div class="lp-bubble lp-bubble--right">
                   <p>好呀！顺便去看操场那棵银杏，今天落了一地金。</p>
                 </div>
                 <div class="lp-bubble lp-bubble--left">
-                  <img :src="lin.avatar" alt="" width="24" height="24" loading="lazy" />
+                  <img :src="linAvatar" alt="" width="24" height="24" loading="lazy" />
                   <figure class="lp-chat__photo">
                     <img :src="'/landing/post-cat.jpg'" alt="" width="220" height="132" loading="lazy" />
                     <figcaption class="hand">图书馆门口的小橘，也在等搭子</figcaption>
@@ -278,11 +281,11 @@ onBeforeUnmount(() => {
                   <p>{{ msg }}</p>
                 </div>
                 <div v-if="pending" class="lp-bubble lp-bubble--left lp-bubble--typing">
-                  <img :src="lin.avatar" alt="" width="24" height="24" loading="lazy" />
+                  <img :src="linAvatar" alt="" width="24" height="24" loading="lazy" />
                   <span class="lp-typing" aria-label="对方正在输入"><i></i><i></i><i></i></span>
                 </div>
                 <div v-else-if="reply" class="lp-bubble lp-bubble--left lp-bubble--fresh">
-                  <img :src="lin.avatar" alt="" width="24" height="24" loading="lazy" />
+                  <img :src="linAvatar" alt="" width="24" height="24" loading="lazy" />
                   <p>{{ reply }}</p>
                 </div>
               </div>
@@ -364,7 +367,7 @@ onBeforeUnmount(() => {
               <div class="lp-feed">
                 <article class="lp-post">
                   <header class="lp-post__head">
-                    <img :src="lin.avatar" alt="" width="36" height="36" loading="lazy" />
+                    <img :src="linAvatar" alt="" width="36" height="36" loading="lazy" />
                     <div class="lp-post__who">
                       <h4>{{ lin.name }} <span>{{ lin.school }} · 大二</span></h4>
                       <p>今天 17:42 · 同校圈</p>
@@ -392,7 +395,7 @@ onBeforeUnmount(() => {
                     <span class="lp-post__time hand">刚刚</span>
                   </footer>
                   <div class="lp-post__comment">
-                    <img :src="shen.avatar" alt="" width="26" height="26" loading="lazy" />
+                    <img :src="shenAvatar" alt="" width="26" height="26" loading="lazy" />
                     <p><b>{{ shen.name }}</b>：小橘今天也在营业！</p>
                   </div>
                 </article>

@@ -147,4 +147,15 @@ Hero 与功能区间新增全宽深墨缎带：校园同频 / 觅见搭子 / 扭
 - 验证：`pnpm verify` exit 0（2026-12-26 V3.1；API 14 suites / 117 tests，47.5s 无崩溃；Web 39/346；typecheck 与 build 成功；LandingPage 分包约 52.23 kB）。5174 开发服务探针：LandingMarquee 源码含 REPEATS/SEQUENCE，landing.css 含 40s 与 translateX(-12.5%)（HMR 生效）。
 - 未验证项：真实浏览器下的轮播速度观感、超宽屏（>2560）是否仍露白需用户本地确认（沙箱无 headless）；其他行为、路由与数据未变。
 
+## 10. 第五轮反馈修订：示例卡头像不显示（2026-12-26）
+
+用户反馈：在落地页尝试扭蛋、开蛋后的用户卡片头像不显示。
+
+- 定位：HeroGacha 结果卡已改为 `<img :src="current.avatar">`，但运行中的 5174 开发服务对 `landingData.ts` 返回了过期转换模块——V2 才新增的 avatar 字段没有进入 HMR 模块图（实测 `/src/components/landing/landingData.ts` 返回的 SAMPLE_CARDS 无 avatar 字段）；`current.avatar` 为 undefined → Vue 省略 `src`，`alt=""` → 空白图；同时 `.lp-card__avatar` 未定义样式（有图时也只是 48px 裸方图）、原为 `loading="lazy"`。构建产物与 `/landing/avatar-*.png` 均正常（200、image/png、115737B 等），说明不是资源缺失。
+- 修复：新增 `landingArt.ts` 兜底映射（avatar 优先，缺失时按 no 回退本地头像 01→lin / 02→jiang / 03→shen）；HeroGacha 用 `currentAvatar` computed，LandingShowcase 用 `linAvatar` / `shenAvatar`，均走 `sampleAvatar`；`.lp-card__avatar` 显式 48px 圆形 + 1.5px 墨边 + object-fit cover + 阴影，≤480 为 43px；结果卡头像去掉 lazy、加 decoding async；更新 `landingData.ts` 注释触发 Vite 失效，实测 live 模块已含 avatar 字段。
+- 测试：hero-gacha 全流程/循环断言头像 src（lin/jiang/shen）与无 lazy；新增 `sampleAvatar` 兜底单测；showcase 断言 `.lp-match__avatar` src；Web 39 files / 347 tests（+1）。
+- 验证：pnpm verify exit 0（2026-12-26 V3.2；API 14 suites / 117 tests，45.9s 无崩溃；Web 39/347；typecheck 与 build 成功；LandingPage 52.39 kB / gzip 17.32 kB）。5174 探针：landingData live 含 avatar-lin；landingArt 200 含 sampleAvatar；HeroGacha 含 currentAvatar/landingArt；Showcase 含 linAvatar；landing.css 含 lp-card__avatar；`/landing/avatar-lin.png` 200 image/png 115737B。
+- 未验证项：真实浏览器开蛋后头像显示、圆形裁切与加载时机需用户本地确认（沙箱无 headless）。旧页面若仍持有旧模块，强刷 Ctrl+F5 或重启 pnpm dev 即可；代码自带兜底，不依赖新版 landingData 字段。
+
+
 
