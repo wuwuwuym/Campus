@@ -3,8 +3,11 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import LandingNav from '@/components/landing/LandingNav.vue';
 import LandingHero from '@/components/landing/LandingHero.vue';
+import LandingMarquee from '@/components/landing/LandingMarquee.vue';
 import LandingFeatures from '@/components/landing/LandingFeatures.vue';
+import LandingShowcase from '@/components/landing/LandingShowcase.vue';
 import LandingSteps from '@/components/landing/LandingSteps.vue';
+import LandingNotes from '@/components/landing/LandingNotes.vue';
 import LandingFooter from '@/components/landing/LandingFooter.vue';
 
 const REVEAL_FALLBACK_MS = 1200;
@@ -89,8 +92,11 @@ onBeforeUnmount(() => {
     <LandingNav />
     <main id="main-content" class="lp-main" tabindex="-1">
       <LandingHero />
+      <LandingMarquee />
       <LandingFeatures />
+      <LandingShowcase />
       <LandingSteps />
+      <LandingNotes />
       <LandingFooter />
     </main>
   </div>

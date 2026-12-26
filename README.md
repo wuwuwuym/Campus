@@ -149,7 +149,7 @@
 - 本地演示安全基线：无 CSRF Token（依赖同源 + SameSite=Lax + JSON 写操作）、默认 HTTP（可用 COOKIE_SECURE=true 配 HTTPS）、无 refresh token / 2FA；不适合直接公网生产部署。
 - 取消关注后仅保留只读历史；管理员只处理动态 / 评论举报，不支持恢复已删除内容；举报结果为最终结果，不提供撤销。
 - 星座、MBTI 匹配为趣味参考，不构成心理测评或关系承诺。
-- 落地页：示例搭子卡为本地虚构示例（不对应种子账号、不参与真实匹配、不写库）；扭蛋/泡泡/视差/入场动效支持 prefers-reduced-motion 降级；像素级视觉、动效与窄屏效果需在浏览器人工验收（沙箱环境无法运行 headless 浏览器截图）。
+- 落地页：示例搭子卡与手账摘录为本地虚构示例（不对应种子账号、非真实用户评价、不参与真实匹配、不写库）；V2 的 10 个种子插画副本位于 apps/web/public/landing（共约 1.31MB，本地托管、无外链）；手账内页为界面示意/演示数据，聊天快捷回复仅本地演示；全部动效遵循 prefers-reduced-motion 降级；像素级视觉、动效节奏、窄屏溢出与退出登录账号菜单展开需在浏览器人工验收（沙箱无法运行 headless 截图）。
 
 ## 文档索引
 
@@ -195,4 +195,14 @@
 - 验证：`pnpm verify` exit 0（2026-12-26；typecheck 全过；API 14 suites / 117 tests；Web 38 files / 340 tests，新增落地页 6、扭蛋状态机 6、路由表 3、认证页返回 1，guard 10 更新；Web build 成功，LandingPage 分包 28.74 kB / gzip 10.32 kB）。运行态 HTTP 冒烟（5174/3000 上已有服务）：Vite `/`、`/login`、`LandingPage.vue`、`landing.css`、`HeroGacha.vue` 均 200；经代理 `/api/health`、`/api/schools` 200；Nest 托管 dist 的 `/`、`/login`、主 JS、`/api/health` 200，未知 `/api` 404。未停止现有开发服务。
 - 偶发环境项：首次 `pnpm verify` 中 API Jest 再次遇到已知原生崩溃（0xC0000409，无断言失败；QA I-2 同类）；重跑后全量通过（API 117/117、Web 340/340、构建成功）。
 - 未验证项：真实浏览器像素级视觉/动效/窄屏走查受沙箱限制（Chrome headless 不可用），建议在 http://localhost:5174 人工确认；本次无独立 QA 代理评审（由 Lead 自测与测试覆盖）。
-- 提交：85d2a18（设计规格与实施计划）；`feat(web): 添加公开落地页与迷你扭蛋互动`（当前 HEAD，含落地页组件/动效/测试/路由/文档）。`v0.1.0-demo` 仍指向 da7a63f；本次为标签后新增功能，未移动旧标签。
+- 提交：85d2a18（设计规格与实施计划）；`feat(web): 添加公开落地页与迷你扭蛋互动`（落地页首版提交，d885adb，含落地页组件/动效/测试/路由/文档）。`v0.1.0-demo` 仍指向 da7a63f；本次为标签后新增功能，未移动旧标签。
+
+### 落地页 V2 · 视觉重排与退出菜单修复（2026-12-26）
+
+- 反馈与 skill：用户反馈「落地页过于简陋，希望调用前端设计 skill 重新排版、增加组件与动态交互」与「退出登录时上拉列表布局会被遮挡」。参考/应用 ui-styling、design-system、design、banner-design、brainstorming 的视觉层级、既有 token 一致性、hero 拼贴构图与交互无障碍原则；未新增依赖、外部媒体或 API 调用。
+- 落地页 V2：复用 10 个本地种子插画（5 头像 + 5 照片，共约 1.31MB，复制到 [apps/web/public/landing](apps/web/public/landing)）。Hero 新增巨型 meet 水印、四张漂浮手账卡（聊天便签 / 晚霞拍立得 / 92% 指数 / 默契冒泡）+ 演示头像带（4 所 / 32 位，标注演示数据）、深墨滚动缎带；功能卡重排为 2 大 + 3 小 bento，每卡新增迷你界面视觉与指针光斑；新增「手账内页」四页签交互预览（缘分扭蛋 / 互关才聊 / 每日打卡 / 校园圈，含键盘切换、聊天快捷回复 + 输入中三点 + 820ms 回复、打卡印章/成就、三图动态）；新增「手账摘录」3 条虚构示例（首条含照片、双重标注非真实评价）；底部 CTA 增加头像团 +29；导航 3 锚点（核心功能 / 手账内页 / 怎么玩）、页脚探索 4 锚点；H1、品牌色、路由、登录注册链接与示例数据边界不变。
+- 退出菜单修复：`.app-sidebar` 的 `overflow: hidden` 配合 `.side-user .menu` 原 `left: 0`（挂在最右侧 30px 触发按钮上）导致 148px 菜单向右超出侧栏被裁切；改为 `left: auto; right: 0; min-width: 160px; max-width: calc(var(--sidebar-w) - 28px)`，菜单完整落在侧栏内；其他 `.menu--right/left` 不受影响（[shell.css](apps/web/src/styles/shell.css)）。
+- 验证：`pnpm verify` exit 0（2026-12-26 V2；typecheck 全过；API 14 suites / 117 tests，43.2s，本次无原生崩溃；Web 39 files / 346 tests，新增 landing-showcase 6，landing-page 断言更新，其余不变；Web/API build 成功；LandingPage 懒加载分包 52.12 kB / gzip 17.19 kB）。开发服务 5174 源码探针：`/landing/avatar-lin.png`、`/landing/post-campus.jpg`、`LandingShowcase.vue`、`LandingNotes.vue`、`landing.css`（含 marquee/showcase 规则）均 200；`/src/styles/shell.css?direct` 已含 `right: 0 / left: auto`（HMR 生效）。
+- 未验证项：真实浏览器像素级视觉、动效节奏、窄屏溢出与退出账号菜单展开位置仍需在 http://localhost:5174 人工验收（沙箱不支持 headless 截图）；本迭代无独立 QA 代理评审；数据、接口与路由未改动。
+- 提交：`448be66`（V2 规格、计划与 README 索引）；`feat(web): 重排落地页手账视觉并修复侧栏账号菜单裁切`（当前 HEAD，含组件 / 素材 / CSS / 测试 / README 验收 / CHANGELOG）。`v0.1.0-demo` 仍指向 da7a63f；未移动旧标签。
+

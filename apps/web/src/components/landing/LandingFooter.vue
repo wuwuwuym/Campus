@@ -39,6 +39,15 @@ function scrollToTop(): void {
           校园很大，<br />先认识一个<span class="lp-mark-underline">同频</span>的人吧。
         </h2>
         <p class="lp-final__desc">带上你的白名单学号，来扭第一颗缘分蛋。</p>
+        <div class="lp-final__friends" aria-hidden="true">
+          <span class="lp-final__friends-imgs">
+            <img :src="'/landing/avatar-lin.png'" alt="" width="28" height="28" loading="lazy" />
+            <img :src="'/landing/avatar-jiang.png'" alt="" width="28" height="28" loading="lazy" />
+            <img :src="'/landing/avatar-shen.png'" alt="" width="28" height="28" loading="lazy" />
+            <span>+29</span>
+          </span>
+          <span class="lp-final__friends-text hand">林见夏、江予辰、沈星晚…和 29 位演示同学，在手账里等你</span>
+        </div>
         <div class="lp-final__actions">
           <RouterLink to="/register" class="lp-cta lp-cta--primary lp-cta--lg">
             注册加入觅特
@@ -66,7 +75,9 @@ function scrollToTop(): void {
       <nav class="lp-footer__col" aria-label="探索">
         <h2 class="lp-footer__h">探索</h2>
         <a href="#features">核心功能</a>
+        <a href="#showcase">手账内页</a>
         <a href="#how">怎么玩</a>
+        <a href="#notes">手账摘录</a>
         <RouterLink to="/login">登录</RouterLink>
         <RouterLink to="/register">注册</RouterLink>
       </nav>
@@ -75,6 +86,7 @@ function scrollToTop(): void {
         <h2 class="lp-footer__h">关于</h2>
         <p>觅特meet · 校园交友平台</p>
         <p class="lp-footer__muted">校园同频，觅见搭子</p>
+        <p class="lp-footer__muted">4 所虚构校园 · 32 位演示同学</p>
         <RouterLink to="/admin/login" class="lp-footer__admin">管理后台</RouterLink>
       </div>
     </div>

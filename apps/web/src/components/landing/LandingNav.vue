@@ -5,6 +5,7 @@ import BrandWordmark from '@/components/brand/BrandWordmark.vue';
 
 const NAV_LINKS = [
   { id: 'features', label: '核心功能' },
+  { id: 'showcase', label: '手账内页' },
   { id: 'how', label: '怎么玩' },
 ] as const;
 

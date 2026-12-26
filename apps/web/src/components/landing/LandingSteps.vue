@@ -56,6 +56,7 @@ const STEPS = [
           :style="{ '--lp-delay': index * 90 + 'ms' }"
         >
           <article class="lp-step" :class="'lp-step--' + step.tone">
+            <span class="lp-step__wm" aria-hidden="true">{{ step.no }}</span>
             <div class="lp-step__top">
               <span class="lp-step__no" aria-hidden="true">{{ step.no }}</span>
               <span class="lp-step__icon" aria-hidden="true">

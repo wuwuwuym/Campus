@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { Egg, RotateCcw, Sparkles } from 'lucide-vue-next';
-import AvatarBubble from '@/components/common/AvatarBubble.vue';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import { SAMPLE_CARDS } from './landingData';
 
@@ -266,13 +265,7 @@ onBeforeUnmount(clearTimers);
           <span class="lp-card__no" aria-hidden="true">NO.{{ current.no }}</span>
         </header>
         <div class="lp-card__main">
-          <AvatarBubble
-            :user="{ id: 9000 + Number(current.no), nickname: current.name }"
-            size="lg"
-            ring
-            decorative
-            :tone="current.tone"
-          />
+          <img class="lp-card__avatar" :src="current.avatar" alt="" width="48" height="48" loading="lazy" />
           <div class="lp-card__who">
             <p class="lp-card__meta">{{ current.mbti }} · {{ current.zodiac }} · {{ current.school }} · {{ current.grade }}</p>
             <h3 class="lp-card__name">{{ current.name }}</h3>

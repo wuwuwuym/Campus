@@ -10,11 +10,19 @@
 - 落地页动态交互：吸顶导航滚动态、滚动进度条、锚点高亮、可戳泡泡、指针视差、滚动入场 reveal、卡片 hover 抬升微倾、回到顶部、按钮弹性与箭头位移；均遵循 prefers-reduced-motion 并可降级
 - 落地页测试（__tests__/landing/**）与路由/认证页测试（routes.spec.ts、auth-layout.spec.ts）
 - 文档：docs/superpowers/specs/2026-12-26-landing-page-design.md、docs/superpowers/plans/2026-12-26-landing-page-implementation-plan.md
+- 落地页 V2（2026-12-26）：本地种子插画 10 件（约 1.31MB）用于 Hero 漂浮手账拼贴、功能区迷你界面、手账内页预览与手账摘录；新组件 LandingMarquee / FeatureVisual / LandingShowcase / LandingNotes；Hero 演示头像带与底部 CTA 头像团
+- 手账内页交互：四页签切换与方向键 / Home / End 焦点管理；互关聊天快捷回复、输入中三点与 820ms 回复（减少动态时立即回复）；打卡印章 / 成就进度；校园圈三图动态；新增测试 landing-showcase.spec.ts（6 项）
+- 文档：docs/superpowers/specs/2026-12-26-landing-page-v2-design.md、docs/superpowers/plans/2026-12-26-landing-page-v2-plan.md
 
 ### Changed
 
 - 路由：/ 改为公开落地页（guestOnly；游客浏览，已登录按资料状态 → /match 或 /onboarding）；主站 /match /feed /messages /friends /me /profile/:id /notifications 改为顶层 AppShell 包装，URL/name/title/query 保持不变；guard 移除根路径特判
 - 退出登录（AppShell / 我的主页）回到 /；AuthLayout 品牌区新增「返回首页」入口；main.ts 引入 landing.css；移除未使用的 RootPage 占位
+- 落地页 V2 视觉重排：功能区 2 大 + 3 小 bento 与迷你界面视觉、指针光斑；Hero 泡泡位置与巨型 meet 水印；导航 3 锚点（新增手账内页）、页脚探索 4 锚点与演示校园说明；landing-page.spec.ts 断言同步；README/CHANGELOG 验收同步
+
+### Fixed
+
+- 修复侧栏底部账号菜单（上拉列表）被 `.app-sidebar { overflow: hidden }` 横向裁切：`.side-user .menu` 改为右对齐触发按钮（`right: 0` / `left: auto`）并限制宽度在侧栏内（shell.css）；其他 `.menu--right/left` 不受影响
 
 ### Verified
 
@@ -22,6 +30,9 @@
 - 运行态 HTTP 冒烟（5174/3000 已有开发服务）：Vite `/`、`/login`、`LandingPage.vue`、`landing.css`、`HeroGacha.vue` 200；代理 `/api/health`、`/api/schools` 200；Nest 托管 dist 的 `/`、`/login`、主 JS、`/api/health` 200，未知 `/api` 404
 - 环境偶发：首次 API Jest 再遇原生崩溃 0xC0000409（QA I-2 同类，无断言失败），重跑全量通过；真实浏览器视觉/动效/窄屏未自动走查（沙箱禁 headless），由用户本地验收
 - 落点：`v0.1.0-demo` 保持 da7a63f；落地页为标签后新增功能，未移动旧标签
+- V2（2026-12-26）：pnpm verify exit 0；API 14 suites / 117 tests（43.2s，本次无原生崩溃）；Web 39 files / 346 tests（新增 landing-showcase 6）；typecheck 与 build 成功；LandingPage 分包 52.12 kB / gzip 17.19 kB
+- V2 运行态探针（5174 已有 dev 服务）：`/landing/avatar-lin.png`、`/landing/post-campus.jpg`、`LandingShowcase.vue`、`LandingNotes.vue`、`landing.css` 200；`/src/styles/shell.css?direct` 已含 `.side-user .menu` 的 `right: 0 / left: auto`；10 个 landing 素材进入构建产物
+- V2 未验证：真实浏览器像素级视觉 / 动效 / 窄屏与账号菜单展开位置需 http://localhost:5174 人工确认（沙箱无 headless）；提交为 448be66（V2 规格/计划/索引）+ feat(web) 重排落地页手账视觉并修复侧栏账号菜单裁切（当前 HEAD）
 
 ## [0.1.0-demo] - 2026-12-25
 

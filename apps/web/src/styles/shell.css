@@ -322,11 +322,14 @@
   outline-offset: 2px;
 }
 
+/* 账号菜单在侧栏底部向上展开：右对齐触发按钮，避免被 .app-sidebar 的 overflow: hidden 横向裁切 */
 .side-user .menu {
   top: auto;
   bottom: calc(100% + 8px);
-  left: 0;
-  right: auto;
+  left: auto;
+  right: 0;
+  min-width: 160px;
+  max-width: calc(var(--sidebar-w) - 28px);
   color: var(--ink);
 }
 

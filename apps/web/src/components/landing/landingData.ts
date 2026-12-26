@@ -15,6 +15,7 @@ export interface SampleCard {
   tags: string[];
   hobbies: string[];
   note: string;
+  avatar: string;
   tone: SampleTone;
 }
 
@@ -22,6 +23,7 @@ export const SAMPLE_CARDS: readonly SampleCard[] = [
   {
     no: '01',
     name: '林见夏',
+    avatar: '/landing/avatar-lin.png',
     school: '星屿大学',
     grade: '大二',
     mbti: 'INFJ',
@@ -35,6 +37,7 @@ export const SAMPLE_CARDS: readonly SampleCard[] = [
   {
     no: '02',
     name: '江予辰',
+    avatar: '/landing/avatar-jiang.png',
     school: '临江大学',
     grade: '大三',
     mbti: 'ENFP',
@@ -48,6 +51,7 @@ export const SAMPLE_CARDS: readonly SampleCard[] = [
   {
     no: '03',
     name: '沈星晚',
+    avatar: '/landing/avatar-shen.png',
     school: '青禾大学',
     grade: '大一',
     mbti: 'INFP',

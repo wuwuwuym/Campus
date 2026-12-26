@@ -13,11 +13,11 @@ interface PopBubble {
 }
 
 const POP_BUBBLES: readonly PopBubble[] = [
-  { id: 1, text: '同频', style: { top: '4%', left: '2%', '--size': '62px', '--tone': 'rgba(255, 212, 105, 0.86)', '--rot': '-7deg' } },
-  { id: 2, text: '冒泡', style: { top: '9%', right: '1%', '--size': '54px', '--tone': 'rgba(168, 216, 240, 0.9)', '--rot': '6deg' } },
-  { id: 3, text: '搭子', style: { top: '27%', left: '-3%', '--size': '48px', '--tone': 'rgba(185, 167, 255, 0.78)', '--rot': '-4deg' } },
-  { id: 4, text: '好运', style: { top: '25%', right: '-3%', '--size': '58px', '--tone': 'rgba(255, 123, 103, 0.62)', '--rot': '8deg' } },
-  { id: 5, text: '慢一点', style: { top: '44%', left: '-4%', '--size': '50px', '--tone': 'rgba(95, 199, 178, 0.66)', '--rot': '-2deg' } },
+  { id: 1, text: '同频', style: { top: '1%', left: '34%', '--size': '54px', '--tone': 'rgba(255, 212, 105, 0.9)', '--rot': '-7deg' } },
+  { id: 2, text: '冒泡', style: { top: '29%', right: '2%', '--size': '52px', '--tone': 'rgba(168, 216, 240, 0.92)', '--rot': '6deg' } },
+  { id: 3, text: '搭子', style: { top: '23%', left: '-1%', '--size': '48px', '--tone': 'rgba(185, 167, 255, 0.82)', '--rot': '-4deg' } },
+  { id: 4, text: '好运', style: { top: '52%', left: '40%', '--size': '50px', '--tone': 'rgba(255, 123, 103, 0.62)', '--rot': '8deg' } },
+  { id: 5, text: '慢一点', style: { top: '37%', left: '41%', '--size': '50px', '--tone': 'rgba(95, 199, 178, 0.72)', '--rot': '-2deg' } },
 ];
 
 const prefersReduced = useReducedMotion();
@@ -76,6 +76,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="lp-hero" aria-labelledby="lp-hero-title">
+    <span class="lp-hero__giant" aria-hidden="true">meet</span>
     <BubbleField :count="9" class="lp-hero__bubbles" />
     <div class="lp-wrap lp-hero__grid">
       <div class="lp-hero__copy">
@@ -102,6 +103,18 @@ onBeforeUnmount(() => {
           <li><HeartHandshake :size="15" aria-hidden="true" /> 互关才聊</li>
           <li><CalendarCheck :size="15" aria-hidden="true" /> 每日打卡</li>
         </ul>
+
+        <div class="lp-hero__meta" aria-label="演示数据：4 所虚构校园，32 位演示同学">
+          <span class="lp-hero__avatars" aria-hidden="true">
+            <img :src="'/landing/avatar-lin.png'" alt="" width="30" height="30" loading="lazy" />
+            <img :src="'/landing/avatar-jiang.png'" alt="" width="30" height="30" loading="lazy" />
+            <img :src="'/landing/avatar-shen.png'" alt="" width="30" height="30" loading="lazy" />
+            <span class="lp-hero__avatars-more">+29</span>
+          </span>
+          <p>4 所演示校园 · 32 位同学的手账，已经翻开</p>
+          <span class="lp-hero__meta-tag hand">演示数据</span>
+        </div>
+
         <p class="lp-hero__aside hand" aria-hidden="true">
           <span class="lp-hero__aside-star">✦</span> 今日宜 · 扭一颗同频蛋，认识一个新搭子
         </p>
@@ -132,6 +145,42 @@ onBeforeUnmount(() => {
                 <path d="M132 468 v14 M125 475 h14" stroke-linecap="round" stroke-width="2.4" />
               </g>
             </svg>
+          </div>
+        </div>
+
+        <div class="lp-hero__floats" aria-hidden="true">
+          <div class="lp-float lp-float--chat">
+            <div class="lp-float__in lp-note">
+              <div class="lp-note__who">
+                <img :src="'/landing/avatar-lin.png'" alt="" width="28" height="28" loading="lazy" />
+                <span><b>林见夏</b><small>星屿大学 · 已互关</small></span>
+              </div>
+              <p class="lp-note__msg">晚上一起去图书馆吗？靠窗的位置我占到啦。</p>
+              <span class="lp-note__tag hand">互关才聊</span>
+              <span class="lp-note__pin" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="lp-float lp-float--photo">
+            <figure class="lp-float__in lp-polaroid">
+              <img :src="'/landing/post-campus.jpg'" alt="" width="140" height="102" loading="lazy" />
+              <figcaption class="hand">今天的晚霞，<br />想分你一半</figcaption>
+              <span class="lp-polaroid__tape" aria-hidden="true"></span>
+            </figure>
+          </div>
+
+          <div class="lp-float lp-float--score">
+            <div class="lp-float__in lp-mini-score">
+              <span class="lp-mini-score__ring"><b>92</b><small>%</small></span>
+              <span class="lp-mini-score__text"><b>同频指数</b><small>INFJ · 天秤座</small></span>
+            </div>
+          </div>
+
+          <div class="lp-float lp-float--bubble">
+            <div class="lp-float__in lp-mini-ach">
+              <Sparkles :size="14" aria-hidden="true" />
+              <span><b>默契冒泡</b><small>今日打卡 +1</small></span>
+            </div>
           </div>
         </div>
 
